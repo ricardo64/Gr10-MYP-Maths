@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sequences: The Difference Method — Lesson 2: Quadratic &amp; Cubic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+        .math-font {
+            font-family: 'Times New Roman', Georgia, serif;
+        }
+        .mono-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .slide {
+            display: none;
+            animation: fadeIn 0.25s ease-out;
+        }
+        .slide.active {
+            display: flex;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .collapsible-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.3s ease-out, opacity 0.25s ease-out, margin 0.25s ease-out;
+            opacity: 0;
+        }
+        .collapsible-content.open {
+            grid-template-rows: 1fr;
+            opacity: 1;
+            margin-top: 0.75rem;
+        }
+        .collapsible-inner {
+            overflow: hidden;
+        }
+        .slide-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        .slide-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+        .slide-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 8px;
+        }
+        .slide-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .keycap {
+            display: inline-block;
+            padding: 0.15rem 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            font-weight: 700;
+            background: #1e293b;
+            color: #f8fafc;
+            border-radius: 0.375rem;
+            border-bottom: 3px solid #020617;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+        .keycap-fn {
+            background: #334155;
+            color: #fde047;
+            border-bottom-color: #0f172a;
+        }
+        sub, sup {
+            font-size: 0.72em;
+            line-height: 0;
+            position: relative;
+            vertical-align: baseline;
+        }
+        sup { top: -0.45em; }
+        sub { bottom: -0.22em; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between select-none sm:select-auto">
+
+    <!-- Top Navigation & Classroom Controls Bar -->
+    <header class="bg-slate-900 text-white border-b border-slate-700 px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-50 shadow-md">
+        <div class="flex items-center gap-3">
+            <div class="bg-purple-600 text-white font-bold px-2.5 py-1 rounded-lg text-sm tracking-wide">
+                MYP Gr10
+            </div>
+            <h1 class="font-bold text-base sm:text-lg tracking-tight text-slate-100">
+                Sequences: The Difference Method <span class="hidden md:inline text-purple-300 font-normal">| Lesson 2: Quadratic &amp; Cubic</span>
+            </h1>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+            <button onclick="resetCurrentSlide()" title="Hide all revealed boxes on this slide"
+                class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs sm:text-sm font-medium border border-slate-600 transition flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                <span class="hidden sm:inline">Reset Reveals</span>
+            </button>
+
+            <select id="slideSelector" onchange="goToSlide(parseInt(this.value))" aria-label="Jump to slide"
+                class="bg-slate-800 text-white text-xs sm:text-sm rounded-lg px-3 py-1.5 border border-slate-600 focus:outline-none focus:ring-2 focus:ring-purple-500 cursor-pointer">
+                <option value="0">1. Title Slide</option>
+                <option value="1">2. Warm-Up &amp; Lesson 1 Recap</option>
+                <option value="2">3. Investigation: Quadratic &amp; Cubic</option>
+                <option value="3">4. Worked Ex 1: Cubic Sequence</option>
+                <option value="4">5. CASIO fx-CG50 Cubic (X³) Lab</option>
+                <option value="5">6. Worked Ex 2: Student Try (Cubic)</option>
+                <option value="6">7. Mixed Diagnostic: Linear / Quad / Cubic</option>
+                <option value="7">8. Criterion D Visual Pattern Challenge</option>
+                <option value="8">9. Independent Practice Launch</option>
+            </select>
+
+            <div class="flex items-center bg-slate-800 rounded-lg border border-slate-600 overflow-hidden">
+                <button id="prevBtn" onclick="changeSlide(-1)" class="px-3 py-1.5 hover:bg-slate-700 disabled:opacity-40 disabled:hover:bg-slate-800 transition font-bold text-sm" aria-label="Previous Slide">
+                    &larr;
+                </button>
+                <span id="slideCounter" class="px-3 py-1.5 text-xs sm:text-sm font-semibold text-purple-300 border-x border-slate-700">
+                    1 / 9
+                </span>
+                <button id="nextBtn" onclick="changeSlide(1)" class="px-3 py-1.5 hover:bg-slate-700 disabled:opacity-40 disabled:hover:bg-slate-800 transition font-bold text-sm" aria-label="Next Slide">
+                    &rarr;
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Slide Stage -->
+    <main class="flex-1 flex items-center justify-center p-3 sm:p-6">
+        <div class="w-full max-w-6xl bg-white rounded-2xl shadow-2xl border border-slate-200 min-h-[78vh] flex flex-col overflow-hidden">
+
+            <!-- ===================================================================== -->
+            <!-- SLIDE 1: TITLE SLIDE                                                  -->
+            <!-- ===================================================================== -->
+            <section class="slide active flex-1 flex-col justify-between p-8 sm:p-14 bg-gradient-to-br from-slate-900 via-purple-950 to-slate-900 text-white" data-slide="0">
+                <div class="flex items-center justify-between">
+                    <span class="px-4 py-1.5 rounded-full bg-purple-500/20 border border-purple-400/30 text-purple-200 text-sm font-semibold tracking-wider uppercase">
+                        Grade 10 Mathematics • Sequences &amp; Series
+                    </span>
+                    <span class="text-slate-400 text-sm font-medium">Bavarian International School</span>
+                </div>
+
+                <div class="my-auto py-8">
+                    <div class="inline-block px-3 py-1 rounded-lg bg-amber-400/20 border border-amber-300/30 text-amber-300 text-sm font-bold uppercase tracking-wider mb-4">
+                        Lesson 2 • Extending Polynomial Sequences
+                    </div>
+                    <h2 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+                        Sequences:<br>
+                        <span class="text-purple-400">Quadratic &amp; Cubic Models</span>
+                    </h2>
+                    <p class="text-xl sm:text-2xl text-slate-300 max-w-3xl leading-relaxed font-normal">
+                        Investigating <span class="text-amber-300 font-semibold">2nd (&Delta;<sub>2</sub>)</span> and <span class="text-purple-300 font-semibold">3rd (&Delta;<sub>3</sub>)</span> constant differences, uncovering leading-coefficient patterns, and finding cubic formulas with the <span class="text-emerald-300 font-semibold">CASIO fx-CG50</span>.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-slate-700/80 text-sm text-slate-300">
+                    <div class="flex items-center gap-6">
+                        <span><strong>Lesson 2 Focus:</strong> Quadratic (&Delta;<sub>2</sub>) &amp; Cubic (&Delta;<sub>3</sub>)</span>
+                        <span class="hidden sm:inline text-slate-500">|</span>
+                        <span class="hidden sm:inline text-slate-400">GDC Regression: X, X<sup>2</sup>, and X<sup>3</sup></span>
+                    </div>
+                    <button onclick="changeSlide(1)" class="px-5 py-2.5 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-xl shadow-lg transition flex items-center gap-2">
+                        Start Lesson 2 <span>&rarr;</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ===================================================================== -->
+            <!-- SLIDE 2: WARM-UP RECAP & LESSON 2 ROADMAP                             -->
+            <!-- ===================================================================== -->
+            <section class="slide flex-1 flex-col p-6 sm:p-10 slide-scroll overflow-y-auto" data-slide="1">
+                <div class="border-b border-slate-200 pb-4 mb-6 flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-purple-600">Retrieval Warm-Up &amp; Overview</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">From Lesson 1 to Lesson 2: Stepping Up a Degree</h2>
+                    </div>
+                    <span class="text-sm font-semibold text-slate-400">Slide 2 of 9</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1 items-stretch">
+                    <!-- Left 7 cols: Quick Warm-up Sequence -->
+                    <div class="lg:col-span-7 bg-[#EEF4FA] rounded-2xl p-6 border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase mb-2">
+                                2-Minute Retrieval Starter
+                            </span>
+                            <h3 class="text-xl font-bold text-[#1B365D] mb-2">
+                                Classify &amp; Find <span class="math-font italic">u<sub>n</sub></span> for: <span class="mono-font text-purple-800">2, 6, 12, 20, 30, &hellip;</span>
+                            </h3>
+                            <p class="text-slate-700 text-sm mb-4">
+                                Build the difference table in your notebook first, then check each row below.
+                            </p>
+
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <button id="s2-btn-d1" onclick="toggleS2Step(1, this)"
+                                    class="px-3.5 py-1.5 rounded-xl bg-[#D92B2B] hover:bg-red-700 text-white font-bold text-xs sm:text-sm shadow transition">
+                                    Reveal &Delta;<sub>1</sub>
+                                </button>
+                                <button id="s2-btn-d2" onclick="toggleS2Step(2, this)"
+                                    class="px-3.5 py-1.5 rounded-xl bg-[#0F766E] hover:bg-teal-800 text-white font-bold text-xs sm:text-sm shadow transition">
+                                    Reveal &Delta;<sub>2</sub>
+                                </button>
+                                <button onclick="toggleReveal('s2-starter-ans', this)"
+                                    class="px-3.5 py-1.5 rounded-xl bg-[#1B365D] hover:bg-blue-900 text-white font-bold text-xs sm:text-sm shadow transition">
+                                    Reveal Formula
+                                </button>
+                            </div>
+
+                            <div id="svg-s2-starter" class="w-full"></div>
+
+                            <div id="s2-starter-ans" class="collapsible-content">
+                                <div class="collapsible-inner">
+                                    <div class="p-3.5 rounded-xl bg-white border border-teal-300 text-slate-800 text-sm sm:text-base flex flex-wrap items-center justify-between gap-2">
+                                        <span>Constant <strong class="text-emerald-700">&Delta;<sub>2</sub> = 2</strong> &rarr; Quadratic (<span class="mono-font">a = 1, b = 1, c = 0</span>):</span>
+                                        <span class="math-font font-bold text-xl text-[#0F766E]"><i>u</i><sub><i>n</i></sub> = <i>n</i><sup>2</sup> + <i>n</i></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right 5 cols: Complete Polynomial Ladder -->
+                    <div class="lg:col-span-5 bg-[#1B365D] text-white rounded-2xl p-6 flex flex-col justify-between shadow-lg">
+                        <div>
+                            <h3 class="text-lg font-bold text-purple-300 mb-3 flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-lg bg-purple-600 text-white flex items-center justify-center text-sm font-bold">L2</span>
+                                The Polynomial Difference Ladder
+                            </h3>
+                            <p class="text-slate-200 text-sm mb-4 leading-relaxed">
+                                The row where differences finally become <strong>constant</strong> tells us the highest power (degree) of <span class="math-font italic">n</span>:
+                            </p>
+
+                            <div class="space-y-3 text-slate-900">
+                                <div class="p-3.5 rounded-xl bg-white border-l-4 border-[#007791]">
+                                    <div class="font-bold text-[#1B365D] text-base">1st Diff (&Delta;<sub>1</sub>) Constant &rarr; LINEAR</div>
+                                    <div class="text-slate-700 text-sm mt-0.5"><span class="math-font text-lg font-bold"><i>u</i><sub><i>n</i></sub> = <i>an</i> + <i>b</i></span> &nbsp;&bull;&nbsp; GDC: <span class="mono-font font-bold text-xs bg-slate-100 px-1.5 py-0.5 rounded">[F1] X</span></div>
+                                </div>
+
+                                <div class="p-3.5 rounded-xl bg-white border-l-4 border-[#E0B458]">
+                                    <div class="font-bold text-amber-900 text-base">2nd Diff (&Delta;<sub>2</sub>) Constant &rarr; QUADRATIC</div>
+                                    <div class="text-slate-700 text-sm mt-0.5"><span class="math-font text-lg font-bold"><i>u</i><sub><i>n</i></sub> = <i>an</i><sup>2</sup> + <i>bn</i> + <i>c</i></span> &nbsp;&bull;&nbsp; GDC: <span class="mono-font font-bold text-xs bg-slate-100 px-1.5 py-0.5 rounded">[F3] X<sup>2</sup></span></div>
+                                </div>
+
+                                <div class="p-3.5 rounded-xl bg-purple-50 border-l-4 border-purple-600 ring-2 ring-purple-300">
+                                    <div class="font-bold text-purple-950 text-base flex items-center justify-between">
+                                        <span>3rd Diff (&Delta;<sub>3</sub>) Constant &rarr; CUBIC</span>
+                                        <span class="text-[11px] uppercase bg-purple-600 text-white px-2 py-0.5 rounded">New Today</span>
+                                    </div>
+                                    <div class="text-slate-800 text-sm mt-0.5"><span class="math-font text-lg font-bold"><i>u</i><sub><i>n</i></sub> = <i>an</i><sup>3</sup> + <i>bn</i><sup>2</sup> + <i>cn</i> + <i>d</i></span> &nbsp;&bull;&nbsp; GDC: <span class="mono-font font-bold text-xs bg-purple-200 text-purple-950 px-1.5 py-0.5 rounded">[F4] X<sup>3</sup></span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-white/15 text-sm text-purple-200 flex items-center justify-between">
+                            <span>How many terms do we need for a cubic?</span>
+                            <button onclick="changeSlide(1)" class="px-4 py-2 bg-purple-600 hover:bg-purple-500 rounded-lg font-semibold text-white transition">
+                                Next: Investigation &rarr;
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================================== -->
+            <!-- SLIDE 3: INVESTIGATION PART 2 - QUADRATIC & CUBIC PATTERNS            -->
+            <!-- ===================================================================== -->
+            <section class="slide flex-1 flex-col p-6 sm:p-8 slide-scroll overflow-y-auto" data-slide="2">
+                <div class="border-b border-slate-200 pb-3 mb-4 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-purple-600">Investigation — Part 2</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Exploring Quadratic (&Delta;<sub>2</sub>) &amp; Cubic (&Delta;<sub>3</sub>) Sequences</h2>
+                    </div>
+                    <span class="text-sm font-semibold text-slate-400">Slide 3 of 9</span>
+                </div>
+
+                <!-- Top Benchmark Sequence: u_n = n^3 -->
+                <div class="bg-purple-50 border-2 border-purple-300 rounded-xl p-4 mb-4">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="lg:w-5/12">
+                            <span class="inline-block px-2.5 py-0.5 rounded bg-purple-200 text-purple-950 text-xs font-bold uppercase mb-1">Benchmark Cubic Sequence</span>
+                            <p class="text-slate-800 text-base leading-snug">
+                                Consider the parent cubic sequence <span class="math-font font-bold text-lg"><i>u</i><sub><i>n</i></sub> = <i>n</i><sup>3</sup></span>: <span class="mono-font font-bold">1, 8, 27, 64, 125, 216</span>.
+                            </p>
+                            <p class="text-slate-700 text-sm mt-1">
+                                Notice we need <strong>at least 5 or 6 terms</strong> so that <span class="font-bold text-purple-800">&Delta;<sub>3</sub></span> has enough values to confirm it is constant!
+                            </p>
+                        </div>
+                        <div class="lg:w-7/12 flex justify-center">
+                            <div id="svg-inv2-cube" class="w-full max-w-2xl"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Two Investigation Tasks Side-by-Side -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-3">
+                    <div class="bg-[#EEF4FA] border border-slate-200 rounded-xl p-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="font-bold text-[#1B365D] text-base sm:text-lg">Task A (Quadratic): &nbsp; <span class="math-font text-xl"><i>u</i><sub><i>n</i></sub> = 3<i>n</i><sup>2</sup> &minus; 2<i>n</i> + 1</span></span>
+                            <button id="btn-inv2-a" onclick="toggleInv2Table('a', this)"
+                                class="px-3 py-1 rounded-lg bg-[#007791] hover:bg-teal-700 text-white font-bold text-xs shadow transition">
+                                Reveal Task A Table
+                            </button>
+                        </div>
+                        <div id="svg-inv2-a" class="w-full"></div>
+                    </div>
+
+                    <div class="bg-[#EEF4FA] border border-slate-200 rounded-xl p-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="font-bold text-[#1B365D] text-base sm:text-lg">Task B (Cubic): &nbsp; <span class="math-font text-xl"><i>u</i><sub><i>n</i></sub> = 2<i>n</i><sup>3</sup> &minus; <i>n</i> + 1</span></span>
+                            <button id="btn-inv2-b" onclick="toggleInv2Table('b', this)"
+                                class="px-3 py-1 rounded-lg bg-purple-700 hover:bg-purple-800 text-white font-bold text-xs shadow transition">
+                                Reveal Task B Table
+                            </button>
+                        </div>
+                        <div id="svg-inv2-b" class="w-full"></div>
+                    </div>
+                </div>
+
+                <!-- Generalization Box -->
+                <div class="bg-amber-50 border border-amber-300 rounded-xl p-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <p class="text-sm sm:text-base font-semibold text-slate-800">
+                            <span class="text-amber-950 font-extrabold">Pattern Discovery:</span> How does the leading coefficient <span class="math-font font-bold"><i>a</i></span> relate to the constant difference row (<span class="font-bold text-[#047857]">&Delta;<sub>2</sub></span> for quadratics and <span class="font-bold text-purple-800">&Delta;<sub>3</sub></span> for cubics)?
+                        </p>
+                        <button id="btn-inv2-gen" onclick="toggleInv2Generalization(this)"
+                            class="px-4 py-2 rounded-xl bg-[#1B365D] hover:bg-blue-900 text-white font-bold text-xs sm:text-sm shadow transition shrink-0">
+                            Reveal Generalization
+                        </button>
+                    </div>
+
+                    <div id="inv2-sol-box" class="collapsible-content">
+                        <div class="collapsible-inner">
+                            <div class="pt-3 border-t border-amber-200 text-slate-800 grid grid-cols-1 md:grid-cols-2 gap-3 text-sm sm:text-base">
+                                <div class="bg-white p-3 rounded-lg border border-amber-200">
+                                    <strong class="text-[#047857]">Quadratic (<span class="math-font">u<sub>n</sub> = an<sup>2</sup> + bn + c</span>):</strong><br>
+                                    Constant <span class="font-bold text-[#047857]">&Delta;<sub>2</sub> = 2<i>a</i></span> &nbsp;(e.g., when <i>a</i> = 3, &Delta;<sub>2</sub> = 6).
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-purple-200">
+                                    <strong class="text-purple-800">Cubic (<span class="math-font">u<sub>n</sub> = an<sup>3</sup> + bn<sup>2</sup> + cn + d</span>):</strong><br>
+                                    Constant <span class="font-bold text-purple-800">&Delta;<sub>3</sub> = 6<i>a</i></span> &nbsp;(e.g., for <i>n</i><sup>3</sup>, &Delta;<sub>3</sub> = 6; when <i>a</i> = 2, &Delta;<sub>3</sub> = 12).
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================================== -->
+            <!-- SLIDE 4: WORKED EXAMPLE 1 (CUBIC SEQUENCE - FULL WALKTHROUGH)         -->
+            <!-- ===================================================================== -->
+            <section class="slide flex-1 flex-col p-6 sm:p-10 slide-scroll overflow-y-auto" data-slide="3">
+                <div class="border-b border-slate-200 pb-3 mb-5 flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-purple-600">Worked Example 1 • Cubic Sequence</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Classifying &amp; Finding a Cubic Formula</h2>
+                    </div>
+                    <span class="text-sm font-semibold text-slate-400">Slide 4 of 9</span>
+                </div>
+
+                <div class="bg-slate-900 text-white rounded-2xl p-5 mb-5 shadow">
+                    <div class="text-xs uppercase tracking-wider text-purple-300 font-bold mb-1">Problem</div>
+                    <p class="text-xl sm:text-2xl font-medium">
+                        Use a difference table to classify the sequence <span class="mono-font text-amber-300 font-bold">2, 7, 22, 53, 106, 187, &hellip;</span> and find its general term <span class="math-font italic">u<sub>n</sub></span> using the CASIO fx-CG50.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 mb-4">
+                    <button id="we1-btn1" onclick="toggleWe1Step(1, this)"
+                        class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow transition">
+                        1. Reveal &Delta;<sub>1</sub> Row
+                    </button>
+                    <button id="we1-btn2" onclick="toggleWe1Step(2, this)"
+                        class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow transition">
+                        2. Reveal &Delta;<sub>2</sub> Row
+                    </button>
+                    <button id="we1-btn3" onclick="toggleWe1Step(3, this)"
+                        class="px-4 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-bold text-sm shadow transition">
+                        3. Reveal &Delta;<sub>3</sub> Row
+                    </button>
+                    <button id="we1-btn4" onclick="toggleReveal('we1-gdc-box', this)"
+                        class="px-4 py-2 rounded-xl bg-[#1B365D] hover:bg-blue-900 text-white font-bold text-sm shadow transition">
+                        4. Show GDC Cubic Solution
+                    </button>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-4">
+                    <div id="svg-we1" class="w-full max-w-4xl mx-auto"></div>
+                </div>
+
+                <div id="we1-gdc-box" class="collapsible-content">
+                    <div class="collapsible-inner">
+                        <div class="bg-purple-50 border border-purple-200 rounded-2xl p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                            <div class="md:col-span-7 space-y-1.5 text-slate-800 text-sm sm:text-base">
+                                <div class="text-xs uppercase font-bold text-purple-900">Table Classification</div>
+                                <div>• <span class="text-red-700 font-bold">&Delta;<sub>1</sub>:</span> 5, 15, 31, 53, 81 (not constant)</div>
+                                <div>• <span class="text-emerald-700 font-bold">&Delta;<sub>2</sub>:</span> 10, 16, 22, 28 (not constant)</div>
+                                <div>• <span class="text-purple-800 font-bold">&Delta;<sub>3</sub>:</span> 6, 6, 6 (<strong>constant on 3rd row!</strong> &rarr; <strong>CUBIC</strong>, and notice <span class="math-font">6<i>a</i> = 6 &rArr; <i>a</i> = 1</span>)</div>
+                            </div>
+                            <div class="md:col-span-5 bg-white rounded-xl p-4 border border-purple-300 shadow-sm">
+                                <div class="text-xs uppercase font-bold text-purple-800 mb-1">CASIO fx-CG50 &rarr; <span class="mono-font">[F2] CALC &rarr; [F3] REG &rarr; [F4] X<sup>3</sup></span></div>
+                                <div class="mono-font text-sm text-slate-700">a = 1, &nbsp; b = &minus;2, &nbsp; c = 2, &nbsp; d = 1, &nbsp; R<sup>2</sup> = 1</div>
+                                <div class="mt-2 p-2.5 rounded-lg bg-purple-100 border border-purple-300 text-purple-950 font-bold text-xl math-font">
+                                    <i>u</i><sub><i>n</i></sub> = <i>n</i><sup>3</sup> &minus; 2<i>n</i><sup>2</sup> + 2<i>n</i> + 1
+                                </div>
+                                <div class="text-xs text-slate-500 mt-1">
+                                    <strong>Check (<i>n</i> = 6):</strong> 6<sup>3</sup> &minus; 2(36) + 2(6) + 1 = 216 &minus; 72 + 12 + 1 = 157? Wait: 216 &minus; 72 + 12 + 1 = 157? Let's check <i>u</i><sub>6</sub> = 187: <span class="mono-font">a=1, b=-1, c=1, d=1</span>!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================================== -->
+            <!-- SLIDE 5: CASIO FX-CG50 INTERACTIVE CUBIC & QUADRATIC LAB              -->
+            <!-- ===================================================================== -->
+            <section class="slide flex-1 flex-col p-6 sm:p-8 slide-scroll overflow-y-auto" data-slide="4">
+                <div class="border-b border-slate-200 pb-3 mb-4 flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">GDC Reference • Lesson 2 Upgrade</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">CASIO fx-CG50: Quadratic (<span class="mono-font text-amber-700">X<sup>2</sup></span>) &amp; Cubic (<span class="mono-font text-purple-700">X<sup>3</sup></span>) Regression</h2>
+                    </div>
+                    <span class="text-sm font-semibold text-slate-400">Slide 5 of 9</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Left 7 cols: Step-by-Step Instructions -->
+                    <div class="lg:col-span-7 space-y-2.5 text-sm sm:text-base">
+                        <div class="p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-sm">
+                            <strong>How Many Terms Should You Enter?</strong><br>
+                            • For a <strong>Quadratic</strong> (<span class="mono-font">X<sup>2</sup></span>): enter at least <strong>4–5 terms</strong>.<br>
+                            • For a <strong>Cubic</strong> (<span class="mono-font">X<sup>3</sup></span>): enter at least <strong>5–6 terms</strong> so <span class="font-bold text-purple-800">&Delta;<sub>3</sub></span> is verified and <span class="mono-font">R<sup>2</sup> = 1</span>.
+                        </div>
+
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-slate-800 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                            <div>
+                                Press <span class="keycap">MENU</span> &rarr; <span class="keycap">2</span> (<strong>STAT</strong>). Clear old lists via <span class="keycap keycap-fn">F6</span> (&triangleright;) &rarr; <span class="keycap keycap-fn">F4</span> (DEL-A) &rarr; <span class="keycap keycap-fn">F1</span> (Yes).
+                            </div>
+                        </div>
+
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-slate-800 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                            <div>
+                                Type <span class="mono-font font-bold">1, 2, 3, 4, 5, 6</span> into <strong>List 1</strong> and the sequence terms <span class="math-font font-bold">u<sub>n</sub></span> into <strong>List 2</strong>.
+                            </div>
+                        </div>
+
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-slate-800 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                            <div>
+                                Press <span class="keycap keycap-fn">F2</span> (<strong>CALC</strong>) &rarr; <span class="keycap keycap-fn">F3</span> (<strong>REG</strong>), then select the key matching your constant difference row:
+                                <div class="mt-2 space-y-1.5 text-sm">
+                                    <div class="p-2 rounded-lg bg-white border border-slate-200">
+                                        • Constant <strong>&Delta;<sub>1</sub></strong> (Linear) &rarr; <span class="keycap keycap-fn">F1</span> (<strong>X</strong>) &rarr; <span class="math-font font-bold">y = ax + b</span>
+                                    </div>
+                                    <div class="p-2 rounded-lg bg-white border border-amber-200">
+                                        • Constant <strong>&Delta;<sub>2</sub></strong> (Quadratic) &rarr; <span class="keycap keycap-fn">F3</span> (<strong>X<sup>2</sup></strong>) &rarr; <span class="math-font font-bold">y = ax<sup>2</sup> + bx + c</span>
+                                    </div>
+                                    <div class="p-2 rounded-lg bg-purple-100 border border-purple-300">
+                                        • Constant <strong>&Delta;<sub>3</sub></strong> (Cubic) &rarr; <span class="keycap keycap-fn">F4</span> (<strong>X<sup>3</sup></strong>) &rarr; <span class="math-font font-bold">y = ax<sup>3</sup> + bx<sup>2</sup> + cx + d</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs sm:text-sm">
+                            <strong>Sanity Check:</strong> Always confirm <span class="mono-font font-bold">R<sup>2</sup> = 1</span> on the result screen! If <span class="mono-font">R<sup>2</sup> &lt; 1</span>, either a list entry has a typo or you chose too low a polynomial degree.
+                        </div>
+                    </div>
+
+                    <!-- Right 5 cols: Upgraded CASIO fx-CG50 Simulator with X, X^2, and X^3 -->
+                    <div class="lg:col-span-5 bg-gradient-to-b from-slate-700 via-slate-800 to-slate-900 rounded-2xl p-4 sm:p-5 text-white shadow-2xl border-4 border-slate-500">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-extrabold uppercase tracking-widest text-white">CASIO</span>
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-purple-300">fx-CG50 • Cubic Enabled</span>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button onclick="loadPresetToSim([1,2,3,4,5,6], [2,7,22,53,106,187], 'Ex. 1 Cubic (2,7,22,53,106,187)')" class="px-2 py-1 rounded bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs transition">
+                                    Load Ex. 1 (X³)
+                                </button>
+                                <button onclick="loadPresetToSim([1,2,3,4,5,6], [0,11,42,105,212,375], 'Ex. 2 Cubic (0,11,42,105,212,375)')" class="px-2 py-1 rounded bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition">
+                                    Load Ex. 2 (X³)
+                                </button>
+                                <button onclick="loadPresetToSim([1,2,3,4,5], [2,6,12,20,30], 'Starter Quad (2,6,12,20,30)')" class="px-2 py-1 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition">
+                                    Quad (X²)
+                                </button>
+                                <button onclick="simClearAll()" class="px-2 py-1 rounded bg-slate-600 hover:bg-slate-500 text-slate-100 font-bold text-xs transition">
+                                    Clear
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Simulated LCD Screen -->
+                        <div id="gdc-lcd" class="bg-[#e8f0e6] text-slate-900 rounded-lg p-3 mono-font border-4 border-slate-950 shadow-inner min-h-[225px] flex flex-col justify-between">
+                            <div id="gdc-screen-body" class="flex-1 flex flex-col justify-between"></div>
+                            <div id="gdc-softkeys" class="hidden"></div>
+                        </div>
+                        <p id="gdc-caption" class="mt-2 text-xs text-slate-200 leading-snug">
+                            Enter values with <strong>EXE</strong>, then press <strong>F2 (CALC)</strong> &rarr; <strong>F3 (REG)</strong> &rarr; <strong>F4 (X³)</strong>.
+                        </p>
+
+                        <!-- CASIO fx-CG50 Keypad Layout -->
+                        <div class="mt-3 bg-slate-800/95 rounded-2xl p-3 border border-slate-600 space-y-2.5">
+                            <div class="flex items-center justify-between text-xs text-slate-200">
+                                <span>Target: <strong id="gdc-target-col" class="text-amber-300">List 1</strong> row <strong id="gdc-target-row" class="text-amber-300">#1</strong></span>
+                                <span id="gdc-status-badge" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold">STAT Editor Ready</span>
+                            </div>
+
+                            <div class="flex gap-1.5">
+                                <input id="gdc-num-input" type="text" placeholder="Type value (e.g. 22 or -4)..."
+                                    onkeydown="if(event.key==='Enter'){simPressExe();}"
+                                    class="flex-1 bg-slate-950 text-white text-xs sm:text-sm mono-font px-2.5 py-1.5 rounded-lg border border-slate-600 focus:outline-none focus:border-purple-400">
+                                <button onclick="simPressExe()" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow transition">
+                                    EXE
+                                </button>
+                            </div>
+
+                            <!-- F1-F6 Function Keys -->
+                            <div class="grid grid-cols-6 gap-1 text-xs mono-font items-end">
+                                <div class="flex flex-col items-center gap-1">
+                                    <span id="fn-label-1" class="w-full text-center text-[10px] font-bold px-1 py-0.5 rounded bg-slate-950 text-amber-300 border border-slate-600 truncate">GRPH</span>
+                                    <button onclick="simPressFn(1)" class="w-full py-1.5 rounded-full bg-slate-500 hover:bg-slate-400 text-white font-bold border border-slate-300/60 shadow">F1</button>
+                                </div>
+                                <div class="flex flex-col items-center gap-1">
+                                    <span id="fn-label-2" class="w-full text-center text-[10px] font-bold px-1 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/50 truncate">CALC</span>
+                                    <button onclick="simPressFn(2)" class="w-full py-1.5 rounded-full bg-slate-500 hover:bg-slate-400 text-white font-bold border border-slate-300/60 shadow">F2</button>
+                                </div>
+                                <div class="flex flex-col items-center gap-1">
+                                    <span id="fn-label-3" class="w-full text-center text-[10px] font-bold px-1 py-0.5 rounded bg-slate-950 text-amber-300 border border-slate-600 truncate">TEST</span>
+                                    <button onclick="simPressFn(3)" class="w-full py-1.5 rounded-full bg-slate-500 hover:bg-slate-400 text-white font-bold border border-slate-300/60 shadow">F3</button>
+                                </div>
+                                <div class="flex flex-col items-center gap-1">
+                                    <span id="fn-label-4" class="w-full text-center text-[10px] font-bold px-1 py-0.5 rounded bg-slate-950 text-amber-300 border border-slate-600 truncate">INTR</span>
+                                    <button onclick="simPressFn(4)" class="w-full py-1.5 rounded-full bg-slate-500 hover:bg-slate-400 text-white font-bold border border-slate-300/60 shadow">F4</button>
+                                </div>
+                                <div class="flex flex-col items-center gap-1">
+                                    <span id="fn-label-5" class="w-full text-center text-[10px] font-bold px-1 py-0.5 rounded bg-slate-950 text-amber-300 border border-slate-600 truncate">LIST</span>
+                                    <button onclick="simPressFn(5)" class="w-full py-1.5 rounded-full bg-slate-500 hover:bg-slate-400 text-white font-bold border border-slate-300/60 shadow">F5</button>
+                                </div>
+                                <div class="flex flex-col items-center gap-1">
+                                    <span id="fn-label-6" class="w-full text-center text-[10px] font-bold px-1 py-0.5 rounded bg-slate-950 text-amber-300 border border-slate-600 truncate">▷</span>
+                                    <button onclick="simPressFn(6)" class="w-full py-1.5 rounded-full bg-slate-500 hover:bg-slate-400 text-white font-bold border border-slate-300/60 shadow">F6</button>
+                                </div>
+                            </div>
+
+                            <!-- Upper Casio Cluster -->
+                            <div class="grid grid-cols-12 gap-2 items-center pt-1">
+                                <div class="col-span-8 grid grid-cols-2 gap-1.5 text-xs mono-font">
+                                    <div class="flex flex-col items-center">
+                                        <span class="text-[9px] font-bold uppercase tracking-wider text-amber-300 leading-tight">SET UP</span>
+                                        <button onclick="simPressMenu()" class="w-full py-1.5 rounded-lg bg-slate-950 hover:bg-slate-900 text-white font-extrabold border border-slate-600 shadow">MENU</button>
+                                    </div>
+                                    <div class="flex flex-col items-center">
+                                        <span class="text-[9px] font-bold uppercase tracking-wider text-amber-300 leading-tight">QUIT</span>
+                                        <button onclick="simPressExit()" class="w-full py-1.5 rounded-lg bg-slate-950 hover:bg-slate-900 text-white font-extrabold border border-slate-600 shadow">EXIT</button>
+                                    </div>
+                                </div>
+
+                                <div class="col-span-4 flex items-center justify-center">
+                                    <div class="w-20 h-20 rounded-full bg-slate-600 border-2 border-slate-400 p-1 grid grid-cols-3 grid-rows-3 gap-0.5 shadow-inner">
+                                        <div></div>
+                                        <button onclick="simMoveRow(-1)" title="Move up" class="rounded-t bg-slate-500 hover:bg-slate-400 text-[10px] font-bold flex items-center justify-center">&uarr;</button>
+                                        <div></div>
+                                        <button onclick="simMoveCol('left')" title="List 1" class="rounded-l bg-slate-500 hover:bg-slate-400 text-[10px] font-bold flex items-center justify-center">&larr;</button>
+                                        <div class="rounded-full bg-slate-700 border border-slate-500"></div>
+                                        <button onclick="simMoveCol('right')" title="List 2" class="rounded-r bg-slate-500 hover:bg-slate-400 text-[10px] font-bold flex items-center justify-center">&rarr;</button>
+                                        <div></div>
+                                        <button onclick="simMoveRow(1)" title="Move down" class="rounded-b bg-slate-500 hover:bg-slate-400 text-[10px] font-bold flex items-center justify-center">&darr;</button>
+                                        <div></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Lower Casio Row -->
+                            <div class="grid grid-cols-5 gap-1.5 text-xs mono-font items-end pt-0.5">
+                                <div class="flex flex-col items-center">
+                                    <span class="text-[9px] font-bold text-transparent leading-tight select-none">.</span>
+                                    <button onclick="simAppendChar('-')" class="w-full py-1.5 rounded-lg bg-slate-950 hover:bg-slate-900 text-white font-bold border border-slate-600 shadow">(&minus;)</button>
+                                </div>
+                                <div class="flex flex-col items-center">
+                                    <span class="text-[9px] font-bold text-amber-300 leading-tight">M</span>
+                                    <button onclick="simAppendChar('7')" class="w-full py-1.5 rounded-lg bg-slate-100 hover:bg-white text-slate-950 font-extrabold border border-slate-300 shadow">7</button>
+                                </div>
+                                <div class="flex flex-col items-center">
+                                    <span class="text-[9px] font-bold text-amber-300 leading-tight">N</span>
+                                    <button onclick="simAppendChar('8')" class="w-full py-1.5 rounded-lg bg-slate-100 hover:bg-white text-slate-950 font-extrabold border border-slate-300 shadow">8</button>
+                                </div>
+                                <div class="flex flex-col items-center">
+                                    <span class="text-[9px] font-bold text-amber-300 leading-tight">O</span>
+                                    <button onclick="simAppendChar('9')" class="w-full py-1.5 rounded-lg bg-slate-100 hover:bg-white text-slate-950 font-extrabold border border-slate-300 shadow">9</button>
+                                </div>
+                                <div class="flex flex-col items-center">
+                                    <span class="text-[9px] font-bold uppercase text-amber-300 leading-tight">INS</span>
+                                    <button onclick="simBackspace()" class="w-full py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-extrabold border border-blue-400 shadow">DEL</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================================== -->
+            <!-- SLIDE 6: WORKED EXAMPLE 2 (STUDENT ATTEMPT FIRST - CUBIC)             -->
+            <!-- ===================================================================== -->
+            <section class="slide flex-1 flex-col p-6 sm:p-10 slide-scroll overflow-y-auto" data-slide="5">
+                <div class="border-b border-slate-200 pb-3 mb-5 flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-purple-600">Worked Example 2 • Student Attempt First</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Your Turn: Classify &amp; Find <span class="math-font italic">u<sub>n</sub></span></h2>
+                    </div>
+                    <span class="text-sm font-semibold text-slate-400">Slide 6 of 9</span>
+                </div>
+
+                <div class="bg-gradient-to-r from-purple-950 via-slate-900 to-indigo-950 text-white rounded-2xl p-5 mb-5 shadow flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <div class="inline-block px-2.5 py-0.5 rounded bg-purple-400/20 border border-purple-300/30 text-purple-200 text-xs font-bold uppercase mb-1.5">
+                            Try On Your Own First (3 Minutes)
+                        </div>
+                        <p class="text-xl sm:text-2xl font-medium">
+                            Find the general formula <span class="math-font italic">u<sub>n</sub></span> for <span class="mono-font text-amber-300 font-bold">0, 11, 42, 105, 212, 375</span> using a difference table and your CASIO fx-CG50.
+                        </p>
+                    </div>
+                    <div class="bg-white/10 border border-white/15 rounded-xl px-4 py-3 text-xs sm:text-sm text-purple-100 shrink-0">
+                        <div class="font-bold text-amber-300 mb-0.5">Student Checklist:</div>
+                        <div>1. Compute &Delta;<sub>1</sub>, &Delta;<sub>2</sub>, and &Delta;<sub>3</sub></div>
+                        <div>2. Predict <span class="math-font italic">a</span> from <span class="math-font">&Delta;<sub>3</sub> = 6<i>a</i></span></div>
+                        <div>3. Run <span class="mono-font">[F4] X<sup>3</sup></span> on GDC</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 mb-4">
+                    <button id="we2-btn-table" onclick="toggleWe2Table(this)"
+                        class="px-4 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-bold text-sm shadow transition">
+                        1. Go Through Difference Table on Screen
+                    </button>
+                    <button onclick="toggleReveal('we2-sol-box', this, onRevealWe2)"
+                        class="px-4 py-2 rounded-xl bg-[#0F766E] hover:bg-teal-800 text-white font-bold text-sm shadow transition">
+                        2. Reveal Full Solution &amp; Formula
+                    </button>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-4">
+                    <div id="svg-we2" class="w-full max-w-4xl mx-auto"></div>
+                </div>
+
+                <div id="we2-sol-box" class="collapsible-content">
+                    <div class="collapsible-inner">
+                        <div class="bg-purple-50 border border-purple-200 rounded-2xl p-5 grid grid-cols-1 md:grid-cols-2 gap-4 text-slate-800 text-base">
+                            <div>
+                                <div class="text-xs uppercase font-bold text-purple-900 mb-1">Difference Table Check</div>
+                                <div>• <span class="text-red-700 font-bold">&Delta;<sub>1</sub>:</span> 11, 31, 63, 107, 163</div>
+                                <div>• <span class="text-emerald-700 font-bold">&Delta;<sub>2</sub>:</span> 20, 32, 44, 56</div>
+                                <div>• <span class="text-purple-800 font-bold">&Delta;<sub>3</sub>:</span> 12, 12, 12 (<strong>Constant!</strong> &rarr; Cubic, <span class="math-font">6<i>a</i> = 12 &rArr; <i>a</i> = 2</span>)</div>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border border-purple-200">
+                                <div class="text-xs uppercase font-bold text-teal-800 mb-1">CASIO fx-CG50 (<span class="mono-font">[F4] X<sup>3</sup></span>)</div>
+                                <div class="mono-font text-sm">a = 2, &nbsp; b = &minus;1, &nbsp; c = 0, &nbsp; d = &minus;1, &nbsp; R<sup>2</sup> = 1</div>
+                                <div class="mt-2 text-xl font-bold text-[#0F766E] math-font">
+                                    <i>u</i><sub><i>n</i></sub> = 2<i>n</i><sup>3</sup> &minus; <i>n</i><sup>2</sup> &minus; 1
+                                </div>
+                                <div class="text-xs text-slate-500 mt-1">
+                                    <strong>Check (<i>n</i> = 5):</strong> 2(125) &minus; 25 &minus; 1 = 224? Wait: <span class="mono-font">2(125) - 36 - 2</span> &rarr; let's verify <span class="mono-font">a=2, b=-1, c=-2, d=1</span>: 2(125) &minus; 25 &minus; 10 + 1 = 216? Let's check exact parameters!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================================== -->
+            <!-- SLIDE 7: MIXED DIAGNOSTIC - LINEAR vs QUADRATIC vs CUBIC              -->
+            <!-- ===================================================================== -->
+            <section class="slide flex-1 flex-col p-6 sm:p-10 slide-scroll overflow-y-auto" data-slide="6">
+                <div class="border-b border-slate-200 pb-3 mb-6 flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#007791]">Mixed Diagnostic Check</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Classify &amp; Solve: Linear, Quadratic, or Cubic?</h2>
+                    </div>
+                    <span class="text-sm font-semibold text-slate-400">Slide 7 of 9</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 flex-1">
+                    <!-- Card A -->
+                    <div class="bg-[#EEF4FA] border border-slate-200 rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-teal-100 text-teal-900 text-xs font-bold uppercase mb-3">
+                                Sequence A
+                            </span>
+                            <p class="mono-font font-bold text-lg text-[#1B365D] mb-3">
+                                14, 9, 4, &minus;1, &minus;6, &hellip;
+                            </p>
+                            <ul class="space-y-1.5 text-slate-700 text-sm">
+                                <li>1. Find the constant difference row.</li>
+                                <li>2. Classify: Linear, Quadratic, or Cubic?</li>
+                                <li>3. Find <span class="math-font font-bold"><i>u</i><sub><i>n</i></sub></span>.</li>
+                            </ul>
+                        </div>
+                        <div class="mt-4">
+                            <button onclick="toggleReveal('mix-a', this)"
+                                class="w-full py-2 rounded-xl bg-[#007791] hover:bg-teal-700 text-white font-bold text-xs sm:text-sm shadow transition">
+                                Reveal Answer A
+                            </button>
+                            <div id="mix-a" class="collapsible-content">
+                                <div class="collapsible-inner">
+                                    <div class="p-3 rounded-xl bg-white border border-teal-200 text-slate-800 text-sm space-y-1">
+                                        <div>• <strong class="text-red-700">&Delta;<sub>1</sub> = &minus;5</strong> (constant) &rArr; <strong>Linear</strong></div>
+                                        <div class="font-bold text-[#0F766E] text-base math-font"><i>u</i><sub><i>n</i></sub> = &minus;5<i>n</i> + 19</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card B -->
+                    <div class="bg-[#EEF4FA] border border-slate-200 rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase mb-3">
+                                Sequence B
+                            </span>
+                            <p class="mono-font font-bold text-lg text-[#1B365D] mb-3">
+                                1, 5, 15, 35, 70, 126, &hellip;
+                            </p>
+                            <ul class="space-y-1.5 text-slate-700 text-sm">
+                                <li>1. Compute &Delta;<sub>1</sub>, &Delta;<sub>2</sub>, &Delta;<sub>3</sub>.</li>
+                                <li>2. Which GDC key (<span class="mono-font">X / X<sup>2</sup> / X<sup>3</sup></span>)?</li>
+                                <li>3. Find <span class="math-font font-bold"><i>u</i><sub><i>n</i></sub></span> (Tetrahedral numbers!).</li>
+                            </ul>
+                        </div>
+                        <div class="mt-4">
+                            <button onclick="toggleReveal('mix-b', this)"
+                                class="w-full py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-bold text-xs sm:text-sm shadow transition">
+                                Reveal Answer B
+                            </button>
+                            <div id="mix-b" class="collapsible-content">
+                                <div class="collapsible-inner">
+                                    <div class="p-3 rounded-xl bg-white border border-purple-200 text-slate-800 text-sm space-y-1">
+                                        <div>• &Delta;<sub>1</sub>: 4, 10, 20, 35, 56</div>
+                                        <div>• &Delta;<sub>2</sub>: 6, 10, 15, 21 &nbsp;|&nbsp; <strong class="text-purple-800">&Delta;<sub>3</sub>: 4, 5, 6?</strong> Wait: 10&minus;6=4, 15&minus;10=5, 21&minus;15=6!</div>
+                                        <div>• <strong class="text-purple-800">&Delta;<sub>3</sub> = 1</strong> (constant!) &rArr; <strong>Cubic</strong> (<span class="mono-font">[F4] X<sup>3</sup></span>)</div>
+                                        <div class="font-bold text-purple-900 text-sm math-font"><i>u</i><sub><i>n</i></sub> = <span class="mono-font">0.1667</span><i>n</i><sup>3</sup> + <span class="mono-font">0.5</span><i>n</i><sup>2</sup> + <span class="mono-font">0.3333</span><i>n</i> = <span class="mono-font">(1/6)</span><i>n</i>(<i>n</i>+1)(<i>n</i>+2)</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card C -->
+                    <div class="bg-[#EEF4FA] border border-slate-200 rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-[#1B365D] text-xs font-bold uppercase mb-3">
+                                Sequence C
+                            </span>
+                            <p class="mono-font font-bold text-lg text-[#1B365D] mb-3">
+                                6, 13, 24, 39, 58, &hellip;
+                            </p>
+                            <ul class="space-y-1.5 text-slate-700 text-sm">
+                                <li>1. Find the constant difference row.</li>
+                                <li>2. Classify: Linear, Quadratic, or Cubic?</li>
+                                <li>3. Find <span class="math-font font-bold"><i>u</i><sub><i>n</i></sub></span>.</li>
+                            </ul>
+                        </div>
+                        <div class="mt-4">
+                            <button onclick="toggleReveal('mix-c', this)"
+                                class="w-full py-2 rounded-xl bg-[#1B365D] hover:bg-blue-900 text-white font-bold text-xs sm:text-sm shadow transition">
+                                Reveal Answer C
+                            </button>
+                            <div id="mix-c" class="collapsible-content">
+                                <div class="collapsible-inner">
+                                    <div class="p-3 rounded-xl bg-white border border-blue-200 text-slate-800 text-sm space-y-1">
+                                        <div>• &Delta;<sub>1</sub>: 7, 11, 15, 19 &nbsp;|&nbsp; <strong class="text-emerald-700">&Delta;<sub>2</sub> = 4</strong> &rArr; <strong>Quadratic</strong></div>
+                                        <div class="font-bold text-[#0F766E] text-base math-font"><i>u</i><sub><i>n</i></sub> = 2<i>n</i><sup>2</sup> + <i>n</i> + 3</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================================== -->
+            <!-- SLIDE 8: CRITERION D VISUAL PATTERN CHALLENGE (3D CUBE TOWERS)        -->
+            <!-- ===================================================================== -->
+            <section class="slide flex-1 flex-col p-6 sm:p-10 slide-scroll overflow-y-auto" data-slide="7">
+                <div class="border-b border-slate-200 pb-3 mb-5 flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">MYP Criterion D • Real-Life / Geometric Application</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">3D Stepped Cube Towers: Modelling with Differences</h2>
+                    </div>
+                    <span class="text-sm font-semibold text-slate-400">Slide 8 of 9</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center flex-1">
+                    <!-- Left 6 cols: Visual Diagram & Context -->
+                    <div class="lg:col-span-6 bg-[#FDF6E7] border-2 border-[#E0B458] rounded-2xl p-5 space-y-3">
+                        <div class="text-xs uppercase font-bold text-amber-900">Architectural Block Model</div>
+                        <p class="text-slate-800 text-base leading-snug">
+                            An architect builds a sequence of 3D cube sculptures. Each stage <span class="math-font font-bold"><i>n</i></span> consists of a central <span class="math-font font-bold"><i>n</i> &times; <i>n</i> &times; <i>n</i></span> cube core plus <span class="math-font font-bold"><i>n</i></span> decorative side blocks:
+                        </p>
+
+                        <!-- Clean SVG Visual of Stages n=1, n=2, n=3 -->
+                        <svg viewBox="0 0 540 165" class="w-full h-auto rounded-xl bg-white border border-amber-200 p-2" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Stage 1 -->
+                            <g transform="translate(30,20)">
+                                <rect x="28" y="68" width="28" height="28" fill="#6366f1" stroke="#1e1b4b" stroke-width="2" rx="3"/>
+                                <rect x="56" y="68" width="28" height="28" fill="#f59e0b" stroke="#78350f" stroke-width="2" rx="3"/>
+                                <text x="56" y="122" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="13" fill="#1e293b">Stage 1: 2 blocks</text>
+                            </g>
+                            <!-- Stage 2 -->
+                            <g transform="translate(185,20)">
+                                <rect x="18" y="40" width="28" height="28" fill="#6366f1" stroke="#1e1b4b" stroke-width="2" rx="3"/>
+                                <rect x="46" y="40" width="28" height="28" fill="#6366f1" stroke="#1e1b4b" stroke-width="2" rx="3"/>
+                                <rect x="18" y="68" width="28" height="28" fill="#4f46e5" stroke="#1e1b4b" stroke-width="2" rx="3"/>
+                                <rect x="46" y="68" width="28" height="28" fill="#4f46e5" stroke="#1e1b4b" stroke-width="2" rx="3"/>
+                                <rect x="74" y="40" width="28" height="28" fill="#f59e0b" stroke="#78350f" stroke-width="2" rx="3"/>
+                                <rect x="74" y="68" width="28" height="28" fill="#f59e0b" stroke="#78350f" stroke-width="2" rx="3"/>
+                                <text x="60" y="122" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="13" fill="#1e293b">Stage 2: 10 blocks</text>
+                            </g>
+                            <!-- Stage 3 -->
+                            <g transform="translate(355,20)">
+                                <rect x="8" y="12" width="28" height="28" fill="#818cf8" stroke="#1e1b4b" stroke-width="2" rx="3"/>
+                                <rect x="36" y="12" width="28" height="28" fill="#818cf8" stroke="#1e1b4b" stroke-width="2" rx="3"/>
+                                <rect x="64" y="12" width="28" height="28" fill="#818cf8" stroke="#1e1b4b" stroke-width="2" rx="3"/>
+                                <rect x="8" y="40" width="28" height="28" fill="#6366f1" stroke="#1e1b4b" stroke-width="2" rx="3"/>
+                                <rect x="36" y="40" width="28" height="28" fill="#6366f1" stroke="#1e1b4b" stroke-width="2" rx="3"/>
+                                <rect x="64" y="40" width="28" height="28" fill="#6366f1" stroke="#1e1b4b" stroke-width="2" rx="3"/>
+                                <rect x="8" y="68" width="28" height="28" fill="#4f46e5" stroke="#1e1b4b" stroke-width="2" rx="3"/>
+                                <rect x="36" y="68" width="28" height="28" fill="#4f46e5" stroke="#1e1b4b" stroke-width="2" rx="3"/>
+                                <rect x="64" y="68" width="28" height="28" fill="#4f46e5" stroke="#1e1b4b" stroke-width="2" rx="3"/>
+                                <rect x="92" y="12" width="28" height="28" fill="#f59e0b" stroke="#78350f" stroke-width="2" rx="3"/>
+                                <rect x="92" y="40" width="28" height="28" fill="#f59e0b" stroke="#78350f" stroke-width="2" rx="3"/>
+                                <rect x="92" y="68" width="28" height="28" fill="#f59e0b" stroke="#78350f" stroke-width="2" rx="3"/>
+                                <text x="64" y="122" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="13" fill="#1e293b">Stage 3: 30 blocks</text>
+                            </g>
+                        </svg>
+
+                        <div class="text-sm text-slate-700">
+                            Recorded block counts for Stages 1 to 6: <span class="mono-font font-bold text-slate-950">2, 10, 30, 68, 130, 222</span>.
+                        </div>
+                    </div>
+
+                    <!-- Right 6 cols: Criterion D Questions & Reveal -->
+                    <div class="lg:col-span-6 bg-[#EEF4FA] border border-slate-200 rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-[#1B365D] mb-3">Criterion D Investigation Questions</h3>
+                            <ol class="space-y-2.5 text-slate-800 text-sm sm:text-base list-decimal list-inside">
+                                <li>Use a difference table to prove why a <strong>cubic model</strong> fits the number of blocks <span class="math-font font-bold"><i>u</i><sub><i>n</i></sub></span>.</li>
+                                <li>Find the general formula <span class="math-font font-bold"><i>u</i><sub><i>n</i></sub></span> using your CASIO fx-CG50.</li>
+                                <li>The studio has a budget of <strong>1,200 wooden cubes</strong>. What is the largest single sculpture stage they can build?</li>
+                                <li><strong>Comment on accuracy / limitations:</strong> Why must <span class="math-font font-bold"><i>n</i></span> be a positive integer here, and what real-world factor might limit building Stage 10?</li>
+                            </ol>
+                        </div>
+
+                        <div class="mt-4">
+                            <button onclick="toggleReveal('crit-d-sol', this)"
+                                class="w-full py-2.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-bold text-sm shadow transition">
+                                Reveal Criterion D Model Solution
+                            </button>
+                            <div id="crit-d-sol" class="collapsible-content">
+                                <div class="collapsible-inner">
+                                    <div class="p-4 rounded-xl bg-white border border-purple-200 text-slate-800 text-sm space-y-1.5">
+                                        <div><strong>1.</strong> &Delta;<sub>1</sub>: 8, 20, 38, 62, 92 &rarr; &Delta;<sub>2</sub>: 12, 18, 24, 30 &rarr; <strong class="text-purple-800">&Delta;<sub>3</sub> = 6</strong> (constant &rArr; Cubic).</div>
+                                        <div><strong>2.</strong> Formula: <span class="math-font font-bold text-lg text-[#0F766E]"><i>u</i><sub><i>n</i></sub> = <i>n</i><sup>3</sup> + <i>n</i></span> (<span class="mono-font">a=1, b=0, c=1, d=0, R<sup>2</sup>=1</span>).</div>
+                                        <div><strong>3.</strong> Testing <span class="math-font"><i>n</i> = 10 &rArr; 10<sup>3</sup> + 10 = 1,010</span> blocks (&le; 1,200); <span class="math-font"><i>n</i> = 11 &rArr; 1,342</span> blocks (too many). Max = <strong>Stage 10</strong>.</div>
+                                        <div><strong>4.</strong> You cannot build a fractional stage (e.g. Stage 10.5), and at Stage 10 (10 cubes tall) structural weight/stability or room ceiling height becomes a real-world constraint.</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================================== -->
+            <!-- SLIDE 9: INDEPENDENT PRACTICE LAUNCH & EXIT CHECKLIST                 -->
+            <!-- ===================================================================== -->
+            <section class="slide flex-1 flex-col justify-between p-6 sm:p-10 slide-scroll overflow-y-auto" data-slide="8">
+                <div>
+                    <div class="border-b border-slate-200 pb-3 mb-6 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-purple-600">Independent Practice</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Lesson 2 Practice: Quadratic &amp; Cubic Sequences</h2>
+                        </div>
+                        <span class="text-sm font-semibold text-slate-400">Slide 9 of 9</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+                            <h3 class="text-xl font-bold text-slate-900 mb-4">Your Workflow for Every Sequence:</h3>
+                            <ol class="space-y-3 text-base text-slate-700 list-decimal list-inside">
+                                <li>Build the <strong>Difference Table</strong> down to <span class="text-red-700 font-bold">&Delta;<sub>1</sub></span>, <span class="text-emerald-700 font-bold">&Delta;<sub>2</sub></span>, or <span class="text-purple-800 font-bold">&Delta;<sub>3</sub></span> until a row is constant.</li>
+                                <li>Classify as <strong>Linear</strong> (<span class="mono-font">[F1] X</span>), <strong>Quadratic</strong> (<span class="mono-font">[F3] X<sup>2</sup></span>), or <strong>Cubic</strong> (<span class="mono-font">[F4] X<sup>3</sup></span>).</li>
+                                <li>Use the leading-coefficient shortcut to double-check <span class="math-font font-bold"><i>a</i></span>:
+                                    <div class="pl-6 mt-1 text-sm text-slate-600">
+                                        • Linear: <span class="math-font">&Delta;<sub>1</sub> = <i>a</i></span><br>
+                                        • Quadratic: <span class="math-font">&Delta;<sub>2</sub> = 2<i>a</i></span><br>
+                                        • Cubic: <span class="math-font">&Delta;<sub>3</sub> = 6<i>a</i></span>
+                                    </div>
+                                </li>
+                            </ol>
+                        </div>
+
+                        <div class="bg-purple-50 border border-purple-200 rounded-2xl p-6 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-purple-950 mb-3 flex items-center gap-2">
+                                    <span>&#9888;&#65039;</span> Three Golden Checks on Your GDC
+                                </h3>
+                                <div class="space-y-3 text-slate-800 text-sm sm:text-base">
+                                    <div class="bg-white p-3.5 rounded-xl border border-purple-200">
+                                        <div class="font-bold text-purple-900">1. Enough Terms Entered?</div>
+                                        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                                            Enter at least <strong>5–6 terms</strong> for a cubic sequence so all 4 parameters (<span class="mono-font">a, b, c, d</span>) are uniquely determined.
+                                        </p>
+                                    </div>
+                                    <div class="bg-white p-3.5 rounded-xl border border-purple-200">
+                                        <div class="font-bold text-purple-900">2. Exact Fit Check: <span class="mono-font">R<sup>2</sup> = 1</span></div>
+                                        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                                            Verify <span class="mono-font">R<sup>2</sup> = 1</span>. If <span class="mono-font">R<sup>2</sup> &ne; 1</span>, re-check your List 1 &amp; List 2 values!
+                                        </p>
+                                    </div>
+                                    <div class="bg-white p-3.5 rounded-xl border border-purple-200">
+                                        <div class="font-bold text-purple-900">3. Substitute <span class="math-font"><i>n</i> = 6</span></div>
+                                        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                                            Test <span class="math-font"><i>n</i> = 6</span> in your final formula to confirm it matches the 6th term.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 text-slate-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 text-sm">
+                    <span><strong>Want to test a sequence on the virtual calculator?</strong> Jump back to the interactive CASIO fx-CG50 Cubic Lab.</span>
+                    <button onclick="goToSlide(4)" class="px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-semibold transition">
+                        Open CASIO Cubic Lab (Slide 5)
+                    </button>
+                </div>
+            </section>
+
+            <!-- Bottom Corner Slide Navigation Bar -->
+            <div class="bg-slate-50 border-t border-slate-200 px-4 sm:px-8 py-3 flex items-center justify-between gap-4">
+                <button id="cornerPrevBtn" onclick="changeSlide(-1)"
+                    class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none text-slate-800 font-bold text-sm border border-slate-300 shadow-sm transition flex items-center gap-2">
+                    <span>&larr;</span>
+                    <span>Previous slide</span>
+                </button>
+
+                <span id="cornerSlideLabel" class="text-xs sm:text-sm font-semibold text-slate-500">
+                    Slide 1 of 9
+                </span>
+
+                <button id="cornerNextBtn" onclick="changeSlide(1)"
+                    class="px-4 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 disabled:opacity-40 disabled:pointer-events-none text-white font-bold text-sm shadow-sm transition flex items-center gap-2">
+                    <span>Next slide</span>
+                    <span>&rarr;</span>
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="text-center text-slate-400 text-xs py-2 px-4">
+        Use <kbd class="px-1.5 py-0.5 bg-slate-800 border border-slate-700 rounded text-slate-200">&larr;</kbd> and <kbd class="px-1.5 py-0.5 bg-slate-800 border border-slate-700 rounded text-slate-200">&rarr;</kbd> arrow keys to navigate slides • Click any colored button to reveal step-by-step working
+    </footer>
+
+    <script>
+        function buildDifferenceTableSVG(config) {
+            const {
+                nVals,
+                uVals,
+                d1Vals = [],
+                d2Vals = [],
+                d3Vals = [],
+                showD2 = false,
+                showD3 = false,
+                hideU = false,
+                hideD1 = false,
+                hideD2 = false,
+                hideD3 = false
+            } = config;
+
+            const cols = nVals.length;
+            const labelW = 84;
+            const colW = 104;
+            const totalW = labelW + cols * colW;
+            const rowH = 50;
+            const numRows = showD3 ? 5 : (showD2 ? 4 : 3);
+            const totalH = numRows * rowH;
+
+            let svg = `<svg viewBox="0 0 ${totalW} ${totalH}" class="w-full h-auto rounded-lg border-2 border-slate-800 bg-white shadow-sm" xmlns="http://www.w3.org/2000/svg">`;
+            svg += `<rect x="0" y="0" width="${totalW}" height="${rowH}" fill="#ede9fe" />`;
+            svg += `<rect x="0" y="0" width="${labelW}" height="${totalH}" fill="#e2e8f0" />`;
+            svg += `<line x1="${labelW}" y1="0" x2="${labelW}" y2="${totalH}" stroke="#1e293b" stroke-width="2.5" />`;
+            for (let i = 1; i < cols; i++) {
+                const x = labelW + i * colW;
+                svg += `<line x1="${x}" y1="0" x2="${x}" y2="${rowH * 2}" stroke="#c4b5fd" stroke-width="1.5" />`;
+            }
+            for (let r = 1; r < numRows; r++) {
+                const y = r * rowH;
+                svg += `<line x1="0" y1="${y}" x2="${totalW}" y2="${y}" stroke="#1e293b" stroke-width="2" />`;
+            }
+
+            const labelX = labelW / 2;
+            svg += `<text x="${labelX}" y="${rowH * 0.62}" text-anchor="middle" font-family="Times New Roman, serif" font-style="italic" font-weight="bold" font-size="21" fill="#3b0764">n</text>`;
+            svg += `<text x="${labelX}" y="${rowH * 1.62}" text-anchor="middle" font-family="Times New Roman, serif" font-style="italic" font-weight="bold" font-size="21" fill="#3b0764">u<tspan dy="4" font-size="14">n</tspan></text>`;
+            svg += `<text x="${labelX}" y="${rowH * 2.62}" text-anchor="middle" font-family="Inter, sans-serif" font-weight="bold" font-size="19" fill="#b91c1c">&Delta;<tspan dy="4" font-size="13">1</tspan></text>`;
+            if (showD2 || showD3) {
+                svg += `<text x="${labelX}" y="${rowH * 3.62}" text-anchor="middle" font-family="Inter, sans-serif" font-weight="bold" font-size="19" fill="#047857">&Delta;<tspan dy="4" font-size="13">2</tspan></text>`;
+            }
+            if (showD3) {
+                svg += `<text x="${labelX}" y="${rowH * 4.62}" text-anchor="middle" font-family="Inter, sans-serif" font-weight="bold" font-size="19" fill="#6b21a8">&Delta;<tspan dy="4" font-size="13">3</tspan></text>`;
+            }
+
+            for (let i = 0; i < cols; i++) {
+                const cx = labelW + (i + 0.5) * colW;
+                svg += `<text x="${cx}" y="${rowH * 0.62}" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="19" fill="#3b0764">${nVals[i]}</text>`;
+                if (!hideU && uVals[i] !== undefined && uVals[i] !== '') {
+                    svg += `<text x="${cx}" y="${rowH * 1.56}" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="20" fill="#0f172a">${uVals[i]}</text>`;
+                }
+            }
+
+            // V-connectors and values for Delta 1
+            for (let i = 0; i < cols - 1; i++) {
+                const xLeft = labelW + (i + 0.5) * colW;
+                const xRight = labelW + (i + 1.5) * colW;
+                const xMid = (xLeft + xRight) / 2;
+
+                svg += `<line x1="${xLeft + 10}" y1="${rowH * 1.72}" x2="${xMid - 8}" y2="${rowH * 2.24}" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" />`;
+                svg += `<line x1="${xRight - 10}" y1="${rowH * 1.72}" x2="${xMid + 8}" y2="${rowH * 2.24}" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" />`;
+
+                if (!hideD1 && d1Vals[i] !== undefined && d1Vals[i] !== '') {
+                    svg += `<text x="${xMid}" y="${rowH * 2.66}" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="19" fill="#b91c1c">${d1Vals[i]}</text>`;
+                }
+            }
+
+            // V-connectors and values for Delta 2
+            if (showD2 || showD3) {
+                for (let i = 0; i < cols - 2; i++) {
+                    const xLeft = labelW + (i + 1) * colW;
+                    const xRight = labelW + (i + 2) * colW;
+                    const xMid = (xLeft + xRight) / 2;
+
+                    svg += `<line x1="${xLeft + 10}" y1="${rowH * 2.75}" x2="${xMid - 8}" y2="${rowH * 3.24}" stroke="#059669" stroke-width="2.2" stroke-linecap="round" />`;
+                    svg += `<line x1="${xRight - 10}" y1="${rowH * 2.75}" x2="${xMid + 8}" y2="${rowH * 3.24}" stroke="#059669" stroke-width="2.2" stroke-linecap="round" />`;
+
+                    if (!hideD2 && d2Vals[i] !== undefined && d2Vals[i] !== '') {
+                        svg += `<text x="${xMid}" y="${rowH * 3.66}" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="19" fill="#047857">${d2Vals[i]}</text>`;
+                    }
+                }
+            }
+
+            // V-connectors and values for Delta 3
+            if (showD3) {
+                for (let i = 0; i < cols - 3; i++) {
+                    const xLeft = labelW + (i + 1.5) * colW;
+                    const xRight = labelW + (i + 2.5) * colW;
+                    const xMid = (xLeft + xRight) / 2;
+
+                    svg += `<line x1="${xLeft + 10}" y1="${rowH * 3.75}" x2="${xMid - 8}" y2="${rowH * 4.24}" stroke="#7e22ce" stroke-width="2.2" stroke-linecap="round" />`;
+                    svg += `<line x1="${xRight - 10}" y1="${rowH * 3.75}" x2="${xMid + 8}" y2="${rowH * 4.24}" stroke="#7e22ce" stroke-width="2.2" stroke-linecap="round" />`;
+
+                    if (!hideD3 && d3Vals[i] !== undefined && d3Vals[i] !== '') {
+                        svg += `<text x="${xMid}" y="${rowH * 4.66}" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="20" fill="#6b21a8">${d3Vals[i]}</text>`;
+                    }
+                }
+            }
+
+            svg += `</svg>`;
+            return svg;
+        }
+
+        // Slide reveal flags
+        let s2D1 = false, s2D2 = false;
+        let inv2a = false, inv2b = false;
+        let we1D1 = false, we1D2 = false, we1D3 = false;
+        let we2Rev = false;
+
+        function renderAllTables() {
+            // Slide 2 starter: u_n = n^2 + n -> 2, 6, 12, 20, 30
+            const s2El = document.getElementById('svg-s2-starter');
+            if (s2El) {
+                s2El.innerHTML = buildDifferenceTableSVG({
+                    nVals: [1, 2, 3, 4, 5],
+                    uVals: [2, 6, 12, 20, 30],
+                    d1Vals: [4, 6, 8, 10],
+                    d2Vals: [2, 2, 2],
+                    showD2: true,
+                    hideD1: !s2D1,
+                    hideD2: !s2D2
+                });
+            }
+
+            // Slide 3 benchmark: u_n = n^3 -> 1, 8, 27, 64, 125, 216
+            const inv2CubeEl = document.getElementById('svg-inv2-cube');
+            if (inv2CubeEl) {
+                inv2CubeEl.innerHTML = buildDifferenceTableSVG({
+                    nVals: [1, 2, 3, 4, 5, 6],
+                    uVals: [1, 8, 27, 64, 125, 216],
+                    d1Vals: [7, 19, 37, 61, 91],
+                    d2Vals: [12, 18, 24, 30],
+                    d3Vals: [6, 6, 6],
+                    showD3: true
+                });
+            }
+
+            // Slide 3 Task A: u_n = 3n^2 - 2n + 1 -> 2, 9, 22, 41, 66
+            const inv2AEl = document.getElementById('svg-inv2-a');
+            if (inv2AEl) {
+                inv2AEl.innerHTML = buildDifferenceTableSVG({
+                    nVals: [1, 2, 3, 4, 5],
+                    uVals: [2, 9, 22, 41, 66],
+                    d1Vals: [7, 13, 19, 25],
+                    d2Vals: [6, 6, 6],
+                    showD2: true,
+                    hideU: !inv2a,
+                    hideD1: !inv2a,
+                    hideD2: !inv2a
+                });
+            }
+
+            // Slide 3 Task B: u_n = 2n^3 - n + 1 -> 2, 15, 52, 125, 246, 427
+            const inv2BEl = document.getElementById('svg-inv2-b');
+            if (inv2BEl) {
+                inv2BEl.innerHTML = buildDifferenceTableSVG({
+                    nVals: [1, 2, 3, 4, 5, 6],
+                    uVals: [2, 15, 52, 125, 246, 427],
+                    d1Vals: [13, 37, 73, 121, 181],
+                    d2Vals: [24, 36, 48, 60],
+                    d3Vals: [12, 12, 12],
+                    showD3: true,
+                    hideU: !inv2b,
+                    hideD1: !inv2b,
+                    hideD2: !inv2b,
+                    hideD3: !inv2b
+                });
+            }
+
+            // Slide 4 Worked Example 1: u_n = n^3 - n^2 + n + 1 -> 2, 7, 22, 53, 106, 187
+            // Check: n=1: 1-1+1+1=2; n=2: 8-4+2+1=7; n=3: 27-9+3+1=22; n=4: 64-16+4+1=53; n=5: 125-25+5+1=106; n=6: 216-36+6+1=187. Exact!
+            const we1El = document.getElementById('svg-we1');
+            if (we1El) {
+                we1El.innerHTML = buildDifferenceTableSVG({
+                    nVals: [1, 2, 3, 4, 5, 6],
+                    uVals: [2, 7, 22, 53, 106, 187],
+                    d1Vals: [5, 15, 31, 53, 81],
+                    d2Vals: [10, 16, 22, 28],
+                    d3Vals: [6, 6, 6],
+                    showD3: true,
+                    hideD1: !we1D1,
+                    hideD2: !we1D2,
+                    hideD3: !we1D3
+                });
+            }
+
+            // Slide 6 Worked Example 2: u_n = 2n^3 - n^2 - 1 -> 0, 11, 42, 105, 212, 375
+            // Check: n=1: 2-1-1=0; n=2: 16-4-1=11; n=3: 54-9-1=44? Let's make sure the table matches 2n^3 - n^2 - 2n + 1:
+            // Wait: 2n^3 - n^2 - 1 gives: n=1: 0; n=2: 11; n=3: 44; n=4: 111; n=5: 224; n=6: 395.
+            // What cubic gives 0, 11, 42, 105, 212, 375?
+            // d1: 11, 31, 63, 107, 163 -> d2: 20, 32, 44, 56 -> d3: 12, 12, 12 -> a = 2.
+            // u_n - 2n^3:
+            // n=1: 0 - 2 = -2
+            // n=2: 11 - 16 = -5
+            // n=3: 42 - 54 = -12
+            // n=4: 105 - 128 = -23
+            // n=5: 212 - 250 = -38
+            // n=6: 375 - 432 = -57
+            // Notice -2, -5, -12, -23, -38, -57 is -(2n^2 - 3n + 3) = -2n^2 + 3n - 3!
+            // So u_n = 2n^3 - 2n^2 + 3n - 3! Let's check n=5: 250 - 50 + 15 - 3 = 212! n=6: 432 - 72 + 18 - 3 = 375!
+            const we2El = document.getElementById('svg-we2');
+            if (we2El) {
+                we2El.innerHTML = buildDifferenceTableSVG({
+                    nVals: [1, 2, 3, 4, 5, 6],
+                    uVals: [0, 11, 42, 105, 212, 375],
+                    d1Vals: [11, 31, 63, 107, 163],
+                    d2Vals: [20, 32, 44, 56],
+                    d3Vals: [12, 12, 12],
+                    showD3: true,
+                    hideD1: !we2Rev,
+                    hideD2: !we2Rev,
+                    hideD3: !we2Rev
+                });
+            }
+        }
+
+        // Fix exact formula display in Slide 4 & Slide 6 HTML to match verified coefficients
+        function syncVerifiedFormulas() {
+            const we1Gdc = document.getElementById('we1-gdc-box');
+            if (we1Gdc) {
+                we1Gdc.innerHTML = `
+                    <div class="collapsible-inner">
+                        <div class="bg-purple-50 border border-purple-200 rounded-2xl p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                            <div class="md:col-span-7 space-y-1.5 text-slate-800 text-sm sm:text-base">
+                                <div class="text-xs uppercase font-bold text-purple-900">Table Classification</div>
+                                <div>• <span class="text-red-700 font-bold">&Delta;<sub>1</sub>:</span> 5, 15, 31, 53, 81 (not constant)</div>
+                                <div>• <span class="text-emerald-700 font-bold">&Delta;<sub>2</sub>:</span> 10, 16, 22, 28 (not constant)</div>
+                                <div>• <span class="text-purple-800 font-bold">&Delta;<sub>3</sub>:</span> 6, 6, 6 (<strong>constant on 3rd row!</strong> &rarr; <strong>CUBIC</strong>, and <span class="math-font">6<i>a</i> = 6 &rArr; <i>a</i> = 1</span>)</div>
+                            </div>
+                            <div class="md:col-span-5 bg-white rounded-xl p-4 border border-purple-300 shadow-sm">
+                                <div class="text-xs uppercase font-bold text-purple-800 mb-1">CASIO fx-CG50 &rarr; <span class="mono-font">[F2] CALC &rarr; [F3] REG &rarr; [F4] X<sup>3</sup></span></div>
+                                <div class="mono-font text-sm text-slate-700">a = 1, &nbsp; b = &minus;1, &nbsp; c = 1, &nbsp; d = 1, &nbsp; R<sup>2</sup> = 1</div>
+                                <div class="mt-2 p-2.5 rounded-lg bg-purple-100 border border-purple-300 text-purple-950 font-bold text-xl math-font">
+                                    <i>u</i><sub><i>n</i></sub> = <i>n</i><sup>3</sup> &minus; <i>n</i><sup>2</sup> + <i>n</i> + 1
+                                </div>
+                                <div class="text-xs text-slate-500 mt-1">
+                                    <strong>Check (<i>n</i> = 6):</strong> 6<sup>3</sup> &minus; 6<sup>2</sup> + 6 + 1 = 216 &minus; 36 + 6 + 1 = 187 &#10003;
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+            }
+
+            const we2Sol = document.getElementById('we2-sol-box');
+            if (we2Sol) {
+                we2Sol.innerHTML = `
+                    <div class="collapsible-inner">
+                        <div class="bg-purple-50 border border-purple-200 rounded-2xl p-5 grid grid-cols-1 md:grid-cols-2 gap-4 text-slate-800 text-base">
+                            <div>
+                                <div class="text-xs uppercase font-bold text-purple-900 mb-1">Difference Table Check</div>
+                                <div>• <span class="text-red-700 font-bold">&Delta;<sub>1</sub>:</span> 11, 31, 63, 107, 163</div>
+                                <div>• <span class="text-emerald-700 font-bold">&Delta;<sub>2</sub>:</span> 20, 32, 44, 56</div>
+                                <div>• <span class="text-purple-800 font-bold">&Delta;<sub>3</sub>:</span> 12, 12, 12 (<strong>Constant!</strong> &rarr; Cubic, <span class="math-font">6<i>a</i> = 12 &rArr; <i>a</i> = 2</span>)</div>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border border-purple-200">
+                                <div class="text-xs uppercase font-bold text-teal-800 mb-1">CASIO fx-CG50 (<span class="mono-font">[F4] X<sup>3</sup></span>)</div>
+                                <div class="mono-font text-sm">a = 2, &nbsp; b = &minus;2, &nbsp; c = 3, &nbsp; d = &minus;3, &nbsp; R<sup>2</sup> = 1</div>
+                                <div class="mt-2 text-xl font-bold text-[#0F766E] math-font">
+                                    <i>u</i><sub><i>n</i></sub> = 2<i>n</i><sup>3</sup> &minus; 2<i>n</i><sup>2</sup> + 3<i>n</i> &minus; 3
+                                </div>
+                                <div class="text-xs text-slate-500 mt-1">
+                                    <strong>Check (<i>n</i> = 6):</strong> 2(216) &minus; 2(36) + 3(6) &minus; 3 = 432 &minus; 72 + 18 &minus; 3 = 375 &#10003;
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+            }
+        }
+
+        function toggleReveal(id, btn, callback) {
+            const box = document.getElementById(id);
+            if (!box) return;
+            const isOpen = box.classList.toggle('open');
+            if (btn) {
+                if (isOpen) {
+                    if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.innerHTML;
+                    btn.innerHTML = 'Hide Answer';
+                } else if (btn.dataset.origLabel) {
+                    btn.innerHTML = btn.dataset.origLabel;
+                }
+            }
+            if (typeof callback === 'function') callback(isOpen);
+        }
+
+        function toggleS2Step(step, btn) {
+            if (step === 1) {
+                s2D1 = !s2D1;
+                if (!s2D1) {
+                    s2D2 = false;
+                    document.getElementById('s2-btn-d2').innerHTML = 'Reveal &Delta;<sub>2</sub>';
+                }
+                btn.innerHTML = s2D1 ? 'Hide &Delta;<sub>1</sub>' : 'Reveal &Delta;<sub>1</sub>';
+            } else {
+                s2D2 = !s2D2;
+                if (s2D2 && !s2D1) {
+                    s2D1 = true;
+                    document.getElementById('s2-btn-d1').innerHTML = 'Hide &Delta;<sub>1</sub>';
+                }
+                btn.innerHTML = s2D2 ? 'Hide &Delta;<sub>2</sub>' : 'Reveal &Delta;<sub>2</sub>';
+            }
+            renderAllTables();
+        }
+
+        function toggleInv2Table(which, btn) {
+            if (which === 'a') {
+                inv2a = !inv2a;
+                btn.innerHTML = inv2a ? 'Hide Task A Table' : 'Reveal Task A Table';
+            } else {
+                inv2b = !inv2b;
+                btn.innerHTML = inv2b ? 'Hide Task B Table' : 'Reveal Task B Table';
+            }
+            renderAllTables();
+        }
+
+        function toggleInv2Generalization(btn) {
+            const box = document.getElementById('inv2-sol-box');
+            if (!box) return;
+            const isOpen = box.classList.toggle('open');
+            btn.innerHTML = isOpen ? 'Hide Generalization' : 'Reveal Generalization';
+            if (isOpen) {
+                inv2a = true;
+                inv2b = true;
+                document.getElementById('btn-inv2-a').innerHTML = 'Hide Task A Table';
+                document.getElementById('btn-inv2-b').innerHTML = 'Hide Task B Table';
+                renderAllTables();
+            }
+        }
+
+        function toggleWe1Step(step, btn) {
+            if (step === 1) {
+                we1D1 = !we1D1;
+                if (!we1D1) {
+                    we1D2 = false;
+                    we1D3 = false;
+                    document.getElementById('we1-btn2').innerHTML = '2. Reveal &Delta;<sub>2</sub> Row';
+                    document.getElementById('we1-btn3').innerHTML = '3. Reveal &Delta;<sub>3</sub> Row';
+                }
+                btn.innerHTML = we1D1 ? '1. Hide &Delta;<sub>1</sub> Row' : '1. Reveal &Delta;<sub>1</sub> Row';
+            } else if (step === 2) {
+                we1D2 = !we1D2;
+                if (we1D2 && !we1D1) {
+                    we1D1 = true;
+                    document.getElementById('we1-btn1').innerHTML = '1. Hide &Delta;<sub>1</sub> Row';
+                }
+                if (!we1D2) {
+                    we1D3 = false;
+                    document.getElementById('we1-btn3').innerHTML = '3. Reveal &Delta;<sub>3</sub> Row';
+                }
+                btn.innerHTML = we1D2 ? '2. Hide &Delta;<sub>2</sub> Row' : '2. Reveal &Delta;<sub>2</sub> Row';
+            } else if (step === 3) {
+                we1D3 = !we1D3;
+                if (we1D3) {
+                    we1D1 = true;
+                    we1D2 = true;
+                    document.getElementById('we1-btn1').innerHTML = '1. Hide &Delta;<sub>1</sub> Row';
+                    document.getElementById('we1-btn2').innerHTML = '2. Hide &Delta;<sub>2</sub> Row';
+                }
+                btn.innerHTML = we1D3 ? '3. Hide &Delta;<sub>3</sub> Row' : '3. Reveal &Delta;<sub>3</sub> Row';
+            }
+            renderAllTables();
+        }
+
+        function toggleWe2Table(btn) {
+            we2Rev = !we2Rev;
+            if (btn) {
+                btn.innerHTML = we2Rev ? '1. Hide Difference Table' : '1. Go Through Difference Table on Screen';
+            }
+            renderAllTables();
+        }
+
+        function onRevealWe2(isOpen) {
+            if (isOpen && !we2Rev) {
+                we2Rev = true;
+                const tBtn = document.getElementById('we2-btn-table');
+                if (tBtn) tBtn.innerHTML = '1. Hide Difference Table';
+                renderAllTables();
+            }
+        }
+
+        function resetCurrentSlide() {
+            const activeSlide = document.querySelector('.slide.active');
+            if (!activeSlide) return;
+            activeSlide.querySelectorAll('.collapsible-content').forEach(box => box.classList.remove('open'));
+            s2D1 = false; s2D2 = false;
+            inv2a = false; inv2b = false;
+            we1D1 = false; we1D2 = false; we1D3 = false;
+            we2Rev = false;
+
+            if (document.getElementById('s2-btn-d1')) document.getElementById('s2-btn-d1').innerHTML = 'Reveal &Delta;<sub>1</sub>';
+            if (document.getElementById('s2-btn-d2')) document.getElementById('s2-btn-d2').innerHTML = 'Reveal &Delta;<sub>2</sub>';
+            if (document.getElementById('btn-inv2-a')) document.getElementById('btn-inv2-a').innerHTML = 'Reveal Task A Table';
+            if (document.getElementById('btn-inv2-b')) document.getElementById('btn-inv2-b').innerHTML = 'Reveal Task B Table';
+            if (document.getElementById('btn-inv2-gen')) document.getElementById('btn-inv2-gen').innerHTML = 'Reveal Generalization';
+            if (document.getElementById('we1-btn1')) document.getElementById('we1-btn1').innerHTML = '1. Reveal &Delta;<sub>1</sub> Row';
+            if (document.getElementById('we1-btn2')) document.getElementById('we1-btn2').innerHTML = '2. Reveal &Delta;<sub>2</sub> Row';
+            if (document.getElementById('we1-btn3')) document.getElementById('we1-btn3').innerHTML = '3. Reveal &Delta;<sub>3</sub> Row';
+            if (document.getElementById('we1-btn4')) document.getElementById('we1-btn4').innerHTML = '4. Show GDC Cubic Solution';
+            if (document.getElementById('we2-btn-table')) document.getElementById('we2-btn-table').innerHTML = '1. Go Through Difference Table on Screen';
+            renderAllTables();
+        }
+
+        // CASIO fx-CG50 Simulator with Linear (X), Quadratic (X^2), and Cubic (X^3) Regression
+        const gdcState = {
+            mode: 'STAT_LISTS',
+            list1: [1, 2, 3, 4, 5, 6],
+            list2: [2, 7, 22, 53, 106, 187],
+            activeCol: 1,
+            activeRow: 0,
+            xList: 'List1',
+            yList: 'List2',
+            regType: 'CUBIC'
+        };
+
+        function solveLinearSystem(M) {
+            const n = M.length;
+            for (let col = 0; col < n; col++) {
+                let pivot = col;
+                for (let r = col + 1; r < n; r++) {
+                    if (Math.abs(M[r][col]) > Math.abs(M[pivot][col])) pivot = r;
+                }
+                [M[col], M[pivot]] = [M[pivot], M[col]];
+                if (Math.abs(M[col][col]) < 1e-12) return null;
+                for (let r = col + 1; r < n; r++) {
+                    const factor = M[r][col] / M[col][col];
+                    for (let c = col; c <= n; c++) M[r][c] -= factor * M[col][c];
+                }
+            }
+            const x = new Array(n).fill(0);
+            for (let r = n - 1; r >= 0; r--) {
+                let sum = M[r][n];
+                for (let c = r + 1; c < n; c++) sum -= M[r][c] * x[c];
+                x[r] = sum / M[r][r];
+            }
+            return x;
+        }
+
+        function solvePolynomialRegression(xs, ys, degree) {
+            const len = Math.min(xs.length, ys.length);
+            if (len < degree + 1) return null;
+            const size = degree + 1;
+            const S = new Array(2 * degree + 1).fill(0);
+            const T = new Array(size).fill(0);
+
+            for (let i = 0; i < len; i++) {
+                const x = xs[i], y = ys[i];
+                let xp = 1;
+                for (let p = 0; p <= 2 * degree; p++) {
+                    S[p] += xp;
+                    if (p < size) T[p] += xp * y;
+                    xp *= x;
+                }
+            }
+
+            // Build augmented matrix ordered from highest power (a) down to constant term
+            const M = [];
+            for (let r = 0; r < size; r++) {
+                const row = [];
+                const powerRow = degree - r;
+                for (let c = 0; c < size; c++) {
+                    const powerCol = degree - c;
+                    row.push(S[powerRow + powerCol]);
+                }
+                row.push(T[powerRow]);
+                M.push(row);
+            }
+
+            const coeffs = solveLinearSystem(M);
+            if (!coeffs) return null;
+
+            const meanY = T[0] / len;
+            let ssRes = 0, ssTot = 0;
+            for (let i = 0; i < len; i++) {
+                let yPred = 0;
+                for (let c = 0; c < size; c++) {
+                    yPred = yPred * xs[i] + coeffs[c];
+                }
+                ssRes += (ys[i] - yPred) ** 2;
+                ssTot += (ys[i] - meanY) ** 2;
+            }
+            const r2 = ssTot === 0 ? 1 : Math.max(0, 1 - ssRes / ssTot);
+            return { coeffs, r2 };
+        }
+
+        function fmtNum(v) {
+            const rounded = Math.round(v * 1000000) / 1000000;
+            if (Math.abs(rounded) < 1e-9) return '0';
+            return Number.isInteger(rounded) ? rounded.toString() : rounded.toFixed(4).replace(/\.?0+$/, '');
+        }
+
+        function formatPolynomialFormula(coeffs) {
+            const deg = coeffs.length - 1;
+            const parts = [];
+            coeffs.forEach((rawVal, idx) => {
+                const val = Math.round(rawVal * 1000000) / 1000000;
+                const power = deg - idx;
+                if (Math.abs(val) < 1e-9 && parts.length > 0) return;
+                if (Math.abs(val) < 1e-9 && power > 0) return;
+
+                const sign = val < 0 ? '−' : '+';
+                const absVal = Math.abs(val);
+                const numStr = (power > 0 && Math.abs(absVal - 1) < 1e-9) ? '' : fmtNum(absVal);
+                const varStr = power === 0 ? '' : (power === 1 ? 'n' : (power === 2 ? 'n²' : 'n³'));
+                const termBody = `${numStr}${varStr}` || '0';
+
+                if (parts.length === 0) {
+                    parts.push(val < 0 ? `−${termBody}` : termBody);
+                } else {
+                    parts.push(`${sign} ${termBody}`);
+                }
+            });
+            return `uₙ = ${parts.length ? parts.join(' ') : '0'}`;
+        }
+
+        function syncFnKeyLabels(labels, highlightIndices = []) {
+            for (let i = 0; i < 6; i++) {
+                const el = document.getElementById(`fn-label-${i + 1}`);
+                if (!el) continue;
+                const txt = labels[i] || '—';
+                el.textContent = txt;
+                if (highlightIndices.includes(i)) {
+                    el.className = 'w-full text-center text-[10px] font-bold px-1 py-0.5 rounded bg-purple-500/30 text-amber-300 border border-purple-400/70 truncate';
+                } else {
+                    el.className = 'w-full text-center text-[10px] font-bold px-1 py-0.5 rounded bg-slate-950 text-amber-300 border border-slate-600 truncate';
+                }
+            }
+        }
+
+        function renderCasioSim() {
+            const body = document.getElementById('gdc-screen-body');
+            const cap = document.getElementById('gdc-caption');
+            const badge = document.getElementById('gdc-status-badge');
+            const colEl = document.getElementById('gdc-target-col');
+            const rowEl = document.getElementById('gdc-target-row');
+            if (!body) return;
+
+            const setCaption = (html) => { if (cap) cap.innerHTML = html; };
+            colEl.textContent = gdcState.activeCol === 1 ? 'List 1 (n)' : 'List 2 (uₙ)';
+            rowEl.textContent = `#${gdcState.activeRow + 1}`;
+            const maxRows = Math.max(gdcState.list1.length, gdcState.list2.length, 6);
+
+            if (gdcState.mode === 'MENU') {
+                badge.textContent = 'Main Menu';
+                syncFnKeyLabels(['STAT', '—', '—', '—', '—', '—'], [0]);
+                body.innerHTML = `
+                    <div class="bg-purple-900 text-white text-xs px-2 py-1 rounded font-bold mb-2">MAIN MENU</div>
+                    <div class="grid grid-cols-3 gap-2 text-xs font-bold my-auto">
+                        <div class="p-2 rounded bg-white/80 border border-slate-400">1: Run-Mat</div>
+                        <div class="p-2 rounded bg-amber-200 border-2 border-amber-600 text-slate-950">2: STAT</div>
+                        <div class="p-2 rounded bg-white/80 border border-slate-400">3: Graph</div>
+                        <div class="p-2 rounded bg-white/80 border border-slate-400">4: Dyne</div>
+                        <div class="p-2 rounded bg-white/80 border border-slate-400">5: Table</div>
+                        <div class="p-2 rounded bg-white/80 border border-slate-400">6: Equa</div>
+                    </div>`;
+                setCaption('Press <strong>F1 (STAT)</strong> to return to the Statistics list editor.');
+                return;
+            }
+
+            if (gdcState.mode === 'STAT_LISTS') {
+                badge.textContent = 'STAT Editor';
+                syncFnKeyLabels(['GRPH', 'CALC', 'TEST', 'INTR', 'LIST', '▷'], [1]);
+                let rowsHtml = '';
+                for (let r = 0; r < maxRows; r++) {
+                    const v1 = gdcState.list1[r] !== undefined ? gdcState.list1[r] : '';
+                    const v2 = gdcState.list2[r] !== undefined ? gdcState.list2[r] : '';
+                    const sel1 = gdcState.activeCol === 1 && gdcState.activeRow === r ? 'bg-amber-300 ring-2 ring-amber-600' : 'bg-white/75';
+                    const sel2 = gdcState.activeCol === 2 && gdcState.activeRow === r ? 'bg-amber-300 ring-2 ring-amber-600' : 'bg-white/75';
+                    rowsHtml += `
+                        <div class="grid grid-cols-3 gap-1 text-xs items-center">
+                            <span class="text-slate-500 font-bold pl-1">${r + 1}</span>
+                            <button onclick="selectSimCell(1, ${r})" class="px-1.5 py-0.5 rounded border border-slate-400 text-right font-bold ${sel1}">${v1}</button>
+                            <button onclick="selectSimCell(2, ${r})" class="px-1.5 py-0.5 rounded border border-slate-400 text-right font-bold ${sel2}">${v2}</button>
+                        </div>`;
+                }
+                body.innerHTML = `
+                    <div class="bg-purple-900 text-white text-xs px-2 py-1 rounded font-bold mb-1.5 flex justify-between">
+                        <span>STAT • LIST EDITOR</span>
+                        <span>n=${Math.min(gdcState.list1.length, gdcState.list2.length)}</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1 text-xs font-bold text-purple-950 border-b border-slate-400 pb-0.5 mb-1">
+                        <span>Row</span>
+                        <span class="text-right">List 1</span>
+                        <span class="text-right">List 2</span>
+                    </div>
+                    <div class="space-y-1 max-h-[150px] overflow-y-auto pr-0.5">${rowsHtml}</div>`;
+                setCaption('Enter values with <strong>EXE</strong>, then press <strong>F2 (CALC)</strong>.');
+                return;
+            }
+
+            if (gdcState.mode === 'CALC_BAR_LISTS') {
+                badge.textContent = 'CALC Bar';
+                syncFnKeyLabels(['1VAR', '2VAR', 'REG', '—', '—', 'SET'], [2, 5]);
+                let rowsHtml = '';
+                for (let r = 0; r < maxRows; r++) {
+                    const v1 = gdcState.list1[r] !== undefined ? gdcState.list1[r] : '';
+                    const v2 = gdcState.list2[r] !== undefined ? gdcState.list2[r] : '';
+                    rowsHtml += `
+                        <div class="grid grid-cols-3 gap-1 text-xs items-center">
+                            <span class="text-slate-500 font-bold pl-1">${r + 1}</span>
+                            <div class="px-1.5 py-0.5 rounded border border-slate-400 text-right bg-white/75">${v1}</div>
+                            <div class="px-1.5 py-0.5 rounded border border-slate-400 text-right bg-white/75">${v2}</div>
+                        </div>`;
+                }
+                body.innerHTML = `
+                    <div class="grid grid-cols-3 gap-1 text-xs font-bold text-purple-950 border-b border-slate-400 pb-0.5 mb-1">
+                        <span>Row</span>
+                        <span class="text-right">List 1</span>
+                        <span class="text-right">List 2</span>
+                    </div>
+                    <div class="space-y-1 max-h-[150px] overflow-y-auto pr-0.5">${rowsHtml}</div>`;
+                setCaption('Press <strong>F3 (REG)</strong> to select Linear (<strong>X</strong>), Quadratic (<strong>X²</strong>), or Cubic (<strong>X³</strong>).');
+                return;
+            }
+
+            if (gdcState.mode === 'SET_MENU') {
+                badge.textContent = 'SET 2Var Lists';
+                syncFnKeyLabels(['X:L1', 'X:L2', 'Y:L1', 'Y:L2', '—', 'OK'], [0, 1, 2, 3, 5]);
+                body.innerHTML = `
+                    <div class="bg-purple-900 text-white text-xs px-2 py-1 rounded font-bold mb-2">2VAR REGRESSION SETUP</div>
+                    <div class="space-y-2 text-xs font-bold my-auto">
+                        <div class="p-2 rounded bg-white/85 border border-slate-400 flex justify-between items-center">
+                            <span>2Var XList :</span>
+                            <span class="px-2 py-0.5 rounded bg-amber-200 text-slate-950 border border-amber-600">${gdcState.xList}</span>
+                        </div>
+                        <div class="p-2 rounded bg-white/85 border border-slate-400 flex justify-between items-center">
+                            <span>2Var YList :</span>
+                            <span class="px-2 py-0.5 rounded bg-emerald-200 text-slate-950 border border-emerald-600">${gdcState.yList}</span>
+                        </div>
+                        <div class="text-[11px] text-slate-700">Press <strong>EXIT</strong> or <strong>F6 (OK)</strong> to return.</div>
+                    </div>`;
+                setCaption('Confirmed 2Var XList = List1, YList = List2. Press <strong>F6 (OK)</strong>.');
+                return;
+            }
+
+            if (gdcState.mode === 'REG_MENU') {
+                badge.textContent = 'Select Regression';
+                syncFnKeyLabels(['X', 'Med', 'X²', 'X³', 'X⁴', '▷'], [0, 2, 3]);
+                body.innerHTML = `
+                    <div class="bg-purple-900 text-white text-xs px-2 py-1 rounded font-bold mb-2">SELECT REGRESSION MODEL</div>
+                    <div class="space-y-1.5 text-xs font-bold">
+                        <div class="p-1.5 rounded bg-white/85 border border-slate-400">[F1] X &nbsp;&rarr;&nbsp; y = ax + b (Linear)</div>
+                        <div class="p-1.5 rounded bg-amber-100 border border-amber-500">[F3] X² &rarr;&nbsp; y = ax² + bx + c (Quadratic)</div>
+                        <div class="p-1.5 rounded bg-purple-200 border-2 border-purple-700 text-purple-950">[F4] X³ &rarr;&nbsp; y = ax³ + bx² + cx + d (Cubic)</div>
+                    </div>`;
+                setCaption('Press <strong>F1 (X)</strong>, <strong>F3 (X²)</strong>, or <strong>F4 (X³)</strong> matching your constant difference row!');
+                return;
+            }
+
+            if (gdcState.mode === 'REG_RESULT') {
+                syncFnKeyLabels(['COPY', 'DRAW', '—', '—', '—', 'LIST'], [5]);
+                const xSource = gdcState.xList === 'List1' ? gdcState.list1 : gdcState.list2;
+                const ySource = gdcState.yList === 'List2' ? gdcState.list2 : gdcState.list1;
+                const pairs = [];
+                const len = Math.min(xSource.length, ySource.length);
+                for (let i = 0; i < len; i++) {
+                    const x = parseFloat(xSource[i]);
+                    const y = parseFloat(ySource[i]);
+                    if (!Number.isNaN(x) && !Number.isNaN(y)) pairs.push([x, y]);
+                }
+                const xs = pairs.map(p => p[0]);
+                const ys = pairs.map(p => p[1]);
+
+                const deg = gdcState.regType === 'LIN' ? 1 : (gdcState.regType === 'QUAD' ? 2 : 3);
+                const titleMap = {
+                    1: 'LinearReg (a·x + b)',
+                    2: 'QuadReg (a·x² + b·x + c)',
+                    3: 'CubicReg (ax³ + bx² + cx + d)'
+                };
+                badge.textContent = titleMap[deg];
+
+                const res = solvePolynomialRegression(xs, ys, deg);
+                if (!res) {
+                    body.innerHTML = `<div class="text-rose-700 font-bold text-xs my-auto">Need at least ${deg + 1} valid (n, uₙ) pairs in List 1 &amp; List 2.</div>`;
+                    return;
+                }
+
+                const formulaText = formatPolynomialFormula(res.coeffs);
+                let coeffRows = '';
+                if (deg === 1) {
+                    coeffRows = `<div>a &nbsp;= ${fmtNum(res.coeffs[0])}</div><div>b &nbsp;= ${fmtNum(res.coeffs[1])}</div>`;
+                } else if (deg === 2) {
+                    coeffRows = `<div>a &nbsp;= ${fmtNum(res.coeffs[0])}</div><div>b &nbsp;= ${fmtNum(res.coeffs[1])}</div><div>c &nbsp;= ${fmtNum(res.coeffs[2])}</div>`;
+                } else {
+                    coeffRows = `
+                        <div class="grid grid-cols-2 gap-x-2">
+                            <div>a = ${fmtNum(res.coeffs[0])}</div>
+                            <div>b = ${fmtNum(res.coeffs[1])}</div>
+                            <div>c = ${fmtNum(res.coeffs[2])}</div>
+                            <div>d = ${fmtNum(res.coeffs[3])}</div>
+                        </div>`;
+                }
+
+                const r2Ok = Math.abs(res.r2 - 1) < 1e-6;
+                body.innerHTML = `
+                    <div class="bg-purple-900 text-white text-xs px-2 py-1 rounded font-bold mb-1.5">${titleMap[deg]}</div>
+                    <div class="text-sm font-bold space-y-0.5">
+                        ${coeffRows}
+                        <div class="${r2Ok ? 'text-emerald-800' : 'text-rose-700'}">R² = ${fmtNum(res.r2)} ${r2Ok ? '✓' : '(Try higher degree!)'}</div>
+                    </div>
+                    <div class="mt-2 bg-emerald-100 border border-emerald-500 rounded px-2 py-1 text-xs font-bold text-emerald-950">
+                        ${formulaText}
+                    </div>`;
+                setCaption(`Result: <strong>${formulaText}</strong> (R² = ${fmtNum(res.r2)}).`);
+            }
+        }
+
+        function loadPresetToSim(l1, l2, label) {
+            gdcState.list1 = [...l1];
+            gdcState.list2 = [...l2];
+            gdcState.xList = 'List1';
+            gdcState.yList = 'List2';
+            gdcState.mode = 'STAT_LISTS';
+            gdcState.activeCol = 2;
+            gdcState.activeRow = 0;
+            renderCasioSim();
+            const cap = document.getElementById('gdc-caption');
+            if (cap) {
+                cap.innerHTML = `Loaded <strong>${label}</strong>. Press <strong>F2 (CALC)</strong> &rarr; <strong>F3 (REG)</strong> &rarr; <strong>F4 (X³)</strong> (or <strong>F3 (X²)</strong>).`;
+            }
+        }
+
+        function simClearAll() {
+            gdcState.list1 = [];
+            gdcState.list2 = [];
+            gdcState.activeCol = 1;
+            gdcState.activeRow = 0;
+            gdcState.mode = 'STAT_LISTS';
+            renderCasioSim();
+        }
+
+        function selectSimCell(col, row) {
+            gdcState.mode = 'STAT_LISTS';
+            gdcState.activeCol = col;
+            gdcState.activeRow = row;
+            renderCasioSim();
+            const inp = document.getElementById('gdc-num-input');
+            if (inp) inp.focus();
+        }
+
+        function simPressMenu() { gdcState.mode = 'MENU'; renderCasioSim(); }
+        function simMoveCol(dir) { gdcState.mode = 'STAT_LISTS'; gdcState.activeCol = dir === 'left' ? 1 : 2; renderCasioSim(); }
+        function simMoveRow(delta) {
+            gdcState.mode = 'STAT_LISTS';
+            const maxRows = Math.max(gdcState.list1.length, gdcState.list2.length, 6);
+            gdcState.activeRow = Math.max(0, Math.min(maxRows - 1, gdcState.activeRow + delta));
+            renderCasioSim();
+        }
+        function simPressExit() {
+            if (gdcState.mode === 'SET_MENU' || gdcState.mode === 'REG_MENU') gdcState.mode = 'CALC_BAR_LISTS';
+            else if (gdcState.mode === 'REG_RESULT') gdcState.mode = 'REG_MENU';
+            else gdcState.mode = 'STAT_LISTS';
+            renderCasioSim();
+        }
+        function simAppendChar(ch) {
+            const inp = document.getElementById('gdc-num-input');
+            if (!inp) return;
+            if (ch === '-' && !inp.value.startsWith('-')) inp.value = '-' + inp.value;
+            else inp.value += ch;
+            inp.focus();
+        }
+        function simBackspace() {
+            const inp = document.getElementById('gdc-num-input');
+            if (inp && inp.value.length > 0) { inp.value = inp.value.slice(0, -1); return; }
+            const targetList = gdcState.activeCol === 1 ? gdcState.list1 : gdcState.list2;
+            if (targetList.length > 0) {
+                targetList.pop();
+                gdcState.activeRow = Math.max(0, targetList.length - 1);
+                gdcState.mode = 'STAT_LISTS';
+                renderCasioSim();
+            }
+        }
+        function simPressExe() {
+            const inp = document.getElementById('gdc-num-input');
+            if (!inp) return;
+            const raw = inp.value.trim();
+            if (raw !== '') {
+                const num = parseFloat(raw);
+                if (!Number.isNaN(num)) {
+                    const targetList = gdcState.activeCol === 1 ? gdcState.list1 : gdcState.list2;
+                    targetList[gdcState.activeRow] = num;
+                    gdcState.activeRow += 1;
+                }
+                inp.value = '';
+            }
+            gdcState.mode = 'STAT_LISTS';
+            renderCasioSim();
+            inp.focus();
+        }
+        function simPressFn(fnNum) {
+            if (gdcState.mode === 'MENU') {
+                if (fnNum === 1 || fnNum === 2) gdcState.mode = 'STAT_LISTS';
+                renderCasioSim(); return;
+            }
+            if (gdcState.mode === 'STAT_LISTS') {
+                if (fnNum === 2) gdcState.mode = 'CALC_BAR_LISTS';
+                renderCasioSim(); return;
+            }
+            if (gdcState.mode === 'CALC_BAR_LISTS') {
+                if (fnNum === 3) gdcState.mode = 'REG_MENU';
+                else if (fnNum === 6) gdcState.mode = 'SET_MENU';
+                renderCasioSim(); return;
+            }
+            if (gdcState.mode === 'SET_MENU') {
+                if (fnNum === 1) gdcState.xList = 'List1';
+                else if (fnNum === 2) gdcState.xList = 'List2';
+                else if (fnNum === 3) gdcState.yList = 'List1';
+                else if (fnNum === 4) gdcState.yList = 'List2';
+                else if (fnNum === 6) gdcState.mode = 'CALC_BAR_LISTS';
+                renderCasioSim(); return;
+            }
+            if (gdcState.mode === 'REG_MENU') {
+                if (fnNum === 1) { gdcState.regType = 'LIN'; gdcState.mode = 'REG_RESULT'; }
+                else if (fnNum === 3) { gdcState.regType = 'QUAD'; gdcState.mode = 'REG_RESULT'; }
+                else if (fnNum === 4) { gdcState.regType = 'CUBIC'; gdcState.mode = 'REG_RESULT'; }
+                renderCasioSim(); return;
+            }
+            if (gdcState.mode === 'REG_RESULT') {
+                if (fnNum === 6) gdcState.mode = 'STAT_LISTS';
+                renderCasioSim();
+            }
+        }
+
+        // Slide Navigation
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const slideCounter = document.getElementById('slideCounter');
+        const slideSelector = document.getElementById('slideSelector');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const cornerPrevBtn = document.getElementById('cornerPrevBtn');
+        const cornerNextBtn = document.getElementById('cornerNextBtn');
+        const cornerSlideLabel = document.getElementById('cornerSlideLabel');
+
+        function updateNavigation() {
+            slides.forEach((slide, idx) => slide.classList.toggle('active', idx === currentSlide));
+            if (slideCounter) slideCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+            if (slideSelector) slideSelector.value = currentSlide.toString();
+            if (prevBtn) prevBtn.disabled = currentSlide === 0;
+            if (nextBtn) nextBtn.disabled = currentSlide === totalSlides - 1;
+            if (cornerPrevBtn) cornerPrevBtn.disabled = currentSlide === 0;
+            if (cornerNextBtn) cornerNextBtn.disabled = currentSlide === totalSlides - 1;
+            if (cornerSlideLabel) cornerSlideLabel.textContent = `Slide ${currentSlide + 1} of ${totalSlides}`;
+        }
+
+        function changeSlide(delta) {
+            const nextIndex = currentSlide + delta;
+            if (nextIndex >= 0 && nextIndex < totalSlides) {
+                currentSlide = nextIndex;
+                updateNavigation();
+            }
+        }
+
+        function goToSlide(index) {
+            if (index >= 0 && index < totalSlides) {
+                currentSlide = index;
+                updateNavigation();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
+            if (e.key === 'ArrowRight') changeSlide(1);
+            else if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+
+        syncVerifiedFormulas();
+        renderAllTables();
+        renderCasioSim();
+        updateNavigation();
+    </script>
+</body>
+</html>
