@@ -1,0 +1,2168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 10 MYP Chapter 3 Review — Equations &amp; Inequalities</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & RESET
+       ========================================================================== */
+    :root {
+      --navy-950: #090d16;
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --blue-700: #1d4ed8;
+      --blue-600: #2563eb;
+      --blue-50: #eff6ff;
+      --green-800: #166534;
+      --green-700: #15803d;
+      --green-600: #16a34a;
+      --green-50: #f0fdf4;
+      --amber-600: #d97706;
+      --amber-50: #fffbeb;
+      --red-600: #dc2626;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.22);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--slate-100);
+      color: var(--navy-900);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       STICKY TOP HEADER BAR
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--navy-900);
+      color: #ffffff;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      background: var(--blue-600);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.02rem;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--slate-300);
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .nav-tab {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.48rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .nav-tab:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    .nav-tab.active {
+      background: var(--blue-600);
+      color: #ffffff;
+      border-color: var(--blue-600);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45);
+    }
+
+    .header-utilities {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .timer-widget {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--navy-800);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 0.36rem 0.65rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+    }
+
+    .timer-display {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: #fde68a;
+      min-width: 3.3rem;
+      text-align: center;
+    }
+
+    .timer-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 0.22rem 0.5rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .timer-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .scratchpad-trigger {
+      background: var(--green-600);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 0.48rem 0.85rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .scratchpad-trigger:hover {
+      background: var(--green-700);
+    }
+
+    /* ==========================================================================
+       MAIN LAYOUT & BANNERS
+       ========================================================================== */
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .section-banner {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem 1.6rem;
+      margin-bottom: 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-banner h1 {
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 0.25rem;
+    }
+
+    .section-banner p {
+      font-size: 0.96rem;
+      color: var(--slate-600);
+    }
+
+    .bulk-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    /* ==========================================================================
+       BUTTONS
+       ========================================================================== */
+    .btn {
+      background: #ffffff;
+      color: var(--navy-900);
+      border: 1px solid var(--slate-300);
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--slate-50);
+      border-color: var(--slate-500);
+    }
+
+    .btn-primary {
+      background: var(--blue-600);
+      color: #ffffff;
+      border-color: var(--blue-600);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-700);
+      border-color: var(--blue-700);
+    }
+
+    .btn-reveal {
+      background: var(--green-700);
+      color: #ffffff;
+      border-color: var(--green-700);
+    }
+
+    .btn-reveal:hover {
+      background: var(--green-800);
+    }
+
+    .btn-reopen {
+      background: var(--slate-700);
+      color: #ffffff;
+      border-color: var(--slate-700);
+    }
+
+    .btn-hint {
+      background: var(--amber-50);
+      color: #92400e;
+      border-color: #fcd34d;
+    }
+
+    .btn-hint:hover {
+      background: #fef3c7;
+    }
+
+    /* ==========================================================================
+       TAB 1: COVER GUIDE & PACING CARDS
+       ========================================================================== */
+    .cover-guide-box {
+      background: #ffffff;
+      border: 2px solid var(--blue-600);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem 1.6rem;
+      margin-bottom: 1.4rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .cover-guide-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      background: var(--blue-50);
+      color: var(--blue-700);
+      border: 1px solid #bfdbfe;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .pacing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .pacing-step {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-left: 4px solid var(--blue-600);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.05rem;
+      font-size: 0.9rem;
+      color: var(--slate-700);
+    }
+
+    .pacing-step strong {
+      display: block;
+      color: var(--navy-900);
+      margin-bottom: 0.3rem;
+      font-size: 0.94rem;
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .roadmap-card {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--slate-100);
+      color: var(--slate-700);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+    }
+
+    .roadmap-card h2 {
+      font-size: 1.15rem;
+      color: var(--navy-900);
+      margin-bottom: 0.65rem;
+    }
+
+    .roadmap-card ul {
+      padding-left: 1.15rem;
+      color: var(--slate-600);
+      font-size: 0.91rem;
+    }
+
+    .roadmap-card li {
+      margin-bottom: 0.42rem;
+    }
+
+    /* ==========================================================================
+       WORKED EXAMPLES REFERENCE DRAWER
+       ========================================================================== */
+    .reference-drawer {
+      background: var(--green-50);
+      border: 1px solid #86efac;
+      border-radius: var(--radius-lg);
+      padding: 1.15rem 1.4rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .reference-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+    }
+
+    .reference-body {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .worked-card {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.1rem;
+    }
+
+    .worked-card h4 {
+      color: var(--green-800);
+      font-size: 0.96rem;
+      margin-bottom: 0.45rem;
+      border-bottom: 1px solid #dcfce7;
+      padding-bottom: 0.25rem;
+    }
+
+    .step-line {
+      font-size: 0.9rem;
+      color: var(--slate-700);
+      margin-bottom: 0.28rem;
+    }
+
+    /* ==========================================================================
+       MATHEMATICAL FRACTION & EXPRESSION FORMATTING
+       ========================================================================== */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.2rem;
+      font-size: 0.88em;
+      line-height: 1.1;
+    }
+
+    .frac .num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 0.25rem 0.12rem;
+    }
+
+    .frac .den {
+      padding: 0.12rem 0.25rem 0;
+    }
+
+    .math-expr-lg {
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    /* ==========================================================================
+       INTERACTIVE QUESTION CARDS & COLLAPSIBLE WHITEBOARDS
+       ========================================================================== */
+    .cards-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
+      gap: 1.35rem;
+    }
+
+    @media (max-width: 600px) {
+      .cards-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .problem-card {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .problem-card.revealed {
+      border-color: var(--green-600);
+      box-shadow: 0 6px 20px rgba(22, 163, 74, 0.12);
+    }
+
+    .card-top {
+      padding: 1.15rem 1.3rem 0.95rem;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.65rem;
+    }
+
+    .q-badge {
+      background: var(--navy-900);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .topic-tag {
+      background: var(--blue-50);
+      color: var(--blue-700);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .hint-box {
+      display: none;
+      margin-top: 0.75rem;
+      background: var(--amber-50);
+      border-left: 4px solid var(--amber-600);
+      padding: 0.65rem 0.85rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.9rem;
+      color: #78350f;
+    }
+
+    .hint-box.visible {
+      display: block;
+    }
+
+    /* Whiteboard Component */
+    .wb-wrapper {
+      border-top: 1px solid var(--slate-200);
+      border-bottom: 1px solid var(--slate-200);
+      background: var(--slate-50);
+    }
+
+    .wb-wrapper.collapsed {
+      display: none;
+    }
+
+    .wb-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.45rem 0.85rem;
+      background: var(--slate-100);
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .pen-controls, .wb-tools-right {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .color-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1px var(--slate-300);
+      cursor: pointer;
+    }
+
+    .color-btn.active {
+      transform: scale(1.16);
+      box-shadow: 0 0 0 2px var(--navy-900);
+    }
+
+    .color-black { background: #1e293b; }
+    .color-blue { background: #2563eb; }
+    .color-green { background: #16a34a; }
+    .color-red { background: #dc2626; }
+
+    .size-btn, .tool-btn {
+      background: #ffffff;
+      border: 1px solid var(--slate-300);
+      border-radius: 4px;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--slate-700);
+      cursor: pointer;
+    }
+
+    .size-btn.active, .tool-btn.eraser-active {
+      background: var(--navy-900);
+      color: #ffffff;
+      border-color: var(--navy-900);
+    }
+
+    .canvas-stage {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      background-color: #ffffff;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 18px 18px;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .canvas-stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .canvas-watermark {
+      position: absolute;
+      bottom: 6px;
+      right: 10px;
+      font-size: 0.72rem;
+      color: #94a3b8;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .card-action-bar {
+      padding: 0.75rem 1.15rem;
+      background: var(--slate-50);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .answer-reveal-box {
+      display: none;
+      background: var(--green-50);
+      border-top: 2px solid var(--green-600);
+      padding: 1.05rem 1.3rem;
+    }
+
+    .answer-reveal-box.visible {
+      display: block;
+    }
+
+    .answer-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--green-700);
+      margin-bottom: 0.35rem;
+    }
+
+    .answer-working {
+      font-size: 0.96rem;
+      color: var(--slate-700);
+      margin-bottom: 0.45rem;
+    }
+
+    .answer-final {
+      font-size: 1.14rem;
+      font-weight: 800;
+      color: var(--green-800);
+    }
+
+    .teacher-note {
+      margin-top: 0.55rem;
+      font-size: 0.85rem;
+      color: var(--slate-600);
+      font-style: italic;
+    }
+
+    /* ==========================================================================
+       PRINTABLE WORKSHEETS TAB & CLEAN PRINT STYLESHEET (A4 PORTRAIT VIEW)
+       ========================================================================== */
+    .print-sheet-container {
+      background: #ffffff;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-lg);
+      max-width: 210mm;
+      width: 100%;
+      padding: 14mm 15mm;
+      margin: 0 auto 24px auto;
+      box-shadow: var(--shadow-md);
+      overflow-x: hidden;
+    }
+
+    .ws-header-box {
+      background: var(--navy-900);
+      color: #ffffff;
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 0.6rem;
+    }
+
+    .ws-header-box.ms-header {
+      background: var(--green-700);
+    }
+
+    .ws-header-box h2 {
+      font-size: 1.06rem;
+      line-height: 1.2;
+      margin-bottom: 0.15rem;
+    }
+
+    .ws-header-box p {
+      font-size: 0.8rem;
+      color: #e2e8f0;
+    }
+
+    .ws-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 0.65rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--slate-300);
+    }
+
+    .ws-section-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      background: var(--blue-50);
+      border-left: 4px solid var(--blue-600);
+      padding: 0.3rem 0.65rem;
+      margin: 0.6rem 0 0.5rem;
+    }
+
+    .ws-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 0.5rem;
+      table-layout: fixed;
+    }
+
+    .ws-table td {
+      border: 1px solid #94a3b8;
+      padding: 0.48rem 0.65rem;
+      vertical-align: top;
+      width: 50%;
+      font-size: 0.92rem;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .ws-table svg {
+      max-width: 100% !important;
+      height: auto !important;
+    }
+
+    .print-sheet-container .math-expr-lg {
+      font-size: 0.94rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .print-sheet-container .frac {
+      font-size: 0.82rem;
+      margin: 0 0.14rem;
+    }
+
+    .print-sheet-container .frac .num {
+      padding: 0 0.2rem 0.08rem;
+    }
+
+    .print-sheet-container .frac .den {
+      padding: 0.08rem 0.2rem 0;
+    }
+
+    /* Tailored workspace heights so each worksheet part fits 100% on 1 A4 portrait page */
+    .ws-space-4row {
+      height: 140px;
+    }
+
+    .ws-space-3row {
+      height: 185px;
+    }
+
+    .ws-header-box.ms-header {
+      background: var(--green-700);
+    }
+
+    .ws-header-box h2 {
+      font-size: 1.12rem;
+      line-height: 1.25;
+      margin-bottom: 0.2rem;
+    }
+
+    .ws-header-box p {
+      font-size: 0.83rem;
+      color: #e2e8f0;
+    }
+
+    .ws-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--slate-300);
+    }
+
+    .ws-section-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      background: var(--blue-50);
+      border-left: 4px solid var(--blue-600);
+      padding: 0.38rem 0.7rem;
+      margin: 0.85rem 0 0.65rem;
+    }
+
+    .ws-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 0.85rem;
+      table-layout: fixed;
+    }
+
+    .ws-table td {
+      border: 1px solid #94a3b8;
+      padding: 0.58rem 0.72rem;
+      vertical-align: top;
+      width: 50%;
+      font-size: 0.94rem;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .ws-table svg {
+      max-width: 100% !important;
+      height: auto !important;
+    }
+
+    .print-sheet-container .math-expr-lg {
+      font-size: 0.96rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .print-sheet-container .frac {
+      font-size: 0.84rem;
+      margin: 0 0.14rem;
+    }
+
+    .print-sheet-container .frac .num {
+      padding: 0 0.2rem 0.08rem;
+    }
+
+    .print-sheet-container .frac .den {
+      padding: 0.08rem 0.2rem 0;
+    }
+
+    .ws-space {
+      height: 195px;
+    }
+
+    .ws-space-lg {
+      height: 235px;
+    }
+
+    .ws-marks {
+      float: right;
+      font-size: 0.82rem;
+      color: #475569;
+      font-weight: 700;
+      margin-left: 0.35rem;
+    }
+
+    .ws-page-divider {
+      border-top: 2px dashed var(--slate-300);
+      margin: 0 0 0.85rem 0;
+      padding-top: 0.4rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate-500);
+      text-align: right;
+    }
+
+    /* ==========================================================================
+       GLOBAL FLOATING SCRATCHPAD MODAL
+       ========================================================================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 1.1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: #ffffff;
+      width: 100%;
+      max-width: 1140px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      background: var(--navy-900);
+      color: #ffffff;
+      padding: 0.85rem 1.25rem;
+      font-size: 1.02rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-canvas-stage {
+      height: 460px;
+    }
+
+    /* ==========================================================================
+       PRINT MEDIA QUERY (Strict A4 Portrait Handouts when Ctrl+P / Print clicked)
+       ========================================================================== */
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
+    @media print {
+      html {
+        font-size: 14px;
+      }
+      body {
+        background: #ffffff;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      .topbar, .no-print, .section-banner, .cover-guide-box, .reference-drawer, .wb-wrapper, .card-action-bar {
+        display: none !important;
+      }
+      .container {
+        max-width: 100%;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+      .tab-panel {
+        display: none !important;
+      }
+      #tab-worksheets {
+        display: block !important;
+      }
+      .print-sheet-container {
+        max-width: 100%;
+        width: 100%;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+        page-break-before: always;
+        break-before: page;
+        page-break-after: always;
+        break-after: page;
+      }
+      .print-sheet-container:first-child {
+        page-break-before: auto;
+        break-before: auto;
+      }
+      .print-sheet-container:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .print-hidden-sheet {
+        display: none !important;
+      }
+      .ws-page-divider {
+        display: none !important;
+      }
+      .ws-table tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .ws-header-box, .ws-section-title {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY CLASSROOM PRESENTATION HEADER
+       ======================================================================== -->
+  <header class="topbar no-print">
+    <div class="brand">
+      <span class="brand-badge">MYP Ch. 3</span>
+      <div>
+        <div class="brand-title">Grade 10 MYP &bull; Ch. 3: Equations &amp; Inequalities</div>
+        <div class="brand-sub">2 &times; 55-Minute Review Suite &bull; Self-Paced Cover Mode &amp; Interactive Boards</div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-tab="overview">Plan &amp; Cover Guide</button>
+      <button class="nav-tab" data-tab="lesson1">Lesson 1: Equations (3A–3D)</button>
+      <button class="nav-tab" data-tab="lesson2">Lesson 2: Powers &amp; Inequalities (3E–3G)</button>
+      <button class="nav-tab" data-tab="worksheets">Printable Worksheets &amp; Markschemes</button>
+    </nav>
+
+    <div class="header-utilities">
+      <div class="timer-widget" title="55-Minute Lesson Countdown Timer">
+        <span>&#9201;</span>
+        <span class="timer-display" id="lessonTimerDisplay">55:00</span>
+        <button type="button" class="timer-btn" id="timerStartPauseBtn">Start</button>
+        <button type="button" class="timer-btn" id="timerResetBtn">Reset</button>
+      </div>
+      <button class="scratchpad-trigger" id="openScratchpadBtn" title="Open full-screen blank whiteboard">
+        &#9998; Scratchpad
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ======================================================================
+         TAB 1: 2-LESSON PLAN & NON-SPECIALIST COVER TEACHER GUIDE
+         ====================================================================== -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="section-banner">
+        <div>
+          <h1>MYP Chapter 3 Review Plan: Equations &amp; Inequalities (2 &times; 55 Mins)</h1>
+          <p>Aligned with Cambridge book Chapter 3 (Sections 3A–3G &amp; Review Sets 3A/3B).</p>
+        </div>
+        <div class="bulk-actions">
+          <button class="btn btn-primary" onclick="switchTab('lesson1')">Launch Lesson 1 (Cover Lesson) &rarr;</button>
+          <button class="btn" onclick="switchTab('worksheets')">Print Student Handouts</button>
+        </div>
+      </div>
+
+      <!-- Cover Teacher Instructions Box -->
+      <div class="cover-guide-box">
+        <div class="cover-guide-header">
+          <div>
+            <span class="cover-badge">Cover Teacher &amp; Student Self-Paced Guide</span>
+            <h2 style="font-size: 1.2rem; margin-top: 0.35rem; color: var(--navy-900);">Instructions for Lesson 1 (55 Minutes — Independent Student Review)</h2>
+          </div>
+          <button class="btn btn-primary" onclick="switchTab('lesson1')">Open Lesson 1 Board</button>
+        </div>
+        <p style="font-size: 0.94rem; color: var(--slate-600); margin-bottom: 0.85rem;">
+          <strong>Note for Cover Teacher:</strong> No specialist mathematics instruction is required. Project <strong>Lesson 1: Equations (3A–3D)</strong> on the board and start the <strong>55:00 timer</strong> in the top bar. Every question includes a built-in <strong>"Show Hint"</strong> button for students who get stuck, collapsible 4-color whiteboards, and a <strong>"Collapse Whiteboard &amp; Reveal Answer"</strong> button for self-checking.
+        </p>
+        <div class="pacing-grid">
+          <div class="pacing-step">
+            <strong>00:00 – 10:00 (10 mins) • Worked Examples &amp; Rules</strong>
+            Students read the <em>Self-Paced Reference Guide</em> at the top of Lesson 1 and complete Questions 1–3 in their notebooks or on the printed worksheet.
+          </div>
+          <div class="pacing-step">
+            <strong>10:00 – 45:00 (35 mins) • Self-Paced Core Practice (Q1–Q12)</strong>
+            Students work independently or in pairs through Questions 4–12 (equations with brackets, fractions, and word problems). Use the <em>Hint</em> buttons before checking answers.
+          </div>
+          <div class="pacing-step">
+            <strong>45:00 – 55:00 (10 mins) • Plenary &amp; Self-Check</strong>
+            Cover teacher or student volunteer clicks <em>"Collapse All &amp; Reveal Answers"</em> on Lesson 1 so the class can mark their work and note topics to revisit in Lesson 2.
+          </div>
+        </div>
+      </div>
+
+      <div class="roadmap-grid">
+        <div class="roadmap-card">
+          <div>
+            <span class="pill">Lesson 1 (55 Mins) • Cover Lesson</span>
+            <h2>Topics 3A–3D: Linear &amp; Fractional Equations</h2>
+            <ul>
+              <li><strong>3A Solving Linear Equations:</strong> Expanding brackets, collecting unknowns on one side, handling negative coefficients.</li>
+              <li><strong>3B Equations with Fractions:</strong> Finding the Lowest Common Multiple (LCM) of denominators to clear fractions cleanly.</li>
+              <li><strong>3C Forming Equations:</strong> Translating word descriptions, perimeters, and angle properties into algebra.</li>
+              <li><strong>3D Problem Solving:</strong> Solving multi-step age, cost, and geometric problems and checking units.</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary" onclick="switchTab('lesson1')">Open Lesson 1 Interactive Board (12 Qs)</button>
+        </div>
+
+        <div class="roadmap-card">
+          <div>
+            <span class="pill">Lesson 2 (55 Mins) • 3-Stage Review</span>
+            <h2>Topics 3E–3G: Power Equations &amp; Inequalities</h2>
+            <ul>
+              <li><strong>Stage 1 — Power Equations (3E):</strong> Solving x<sup>2</sup> = k (remembering both &plusmn; roots!), (x &minus; a)<sup>2</sup> = b, and odd powers x<sup>3</sup> = k.</li>
+              <li><strong>Stage 2 — Interpreting &amp; Solving Linear Inequalities (3F–3G):</strong> Reading number lines (&lt;, &gt; vs. &le;, &ge;), flipping signs on negative division, and compound inequalities.</li>
+              <li><strong>Stage 3 — Mixed Review Sets 3A &amp; 3B:</strong> Multi-step MYP modelling and geometric synthesis problems.</li>
+            </ul>
+          </div>
+          <button class="btn" onclick="switchTab('lesson2')">Open Lesson 2 Interactive Board (12 Qs)</button>
+        </div>
+
+        <div class="roadmap-card">
+          <div>
+            <span class="pill">Printables • A4 Portrait Handouts &amp; Keys</span>
+            <h2>Ready-to-Print Worksheets &amp; Markschemes</h2>
+            <ul>
+              <li><strong>Worksheet 1 (Lesson 1):</strong> Structured 2-page A4 portrait handout covering 3A–3D with Part B on Page 2 and large workspace boxes.</li>
+              <li><strong>Worksheet 2 (Lesson 2):</strong> Structured 2-page A4 portrait handout covering 3E–3G &amp; mixed review with Part B on Page 2.</li>
+              <li><strong>Complete Markschemes:</strong> Full step-by-step worked solutions and method marks for both lessons.</li>
+            </ul>
+          </div>
+          <button class="btn" onclick="switchTab('worksheets')">Open Printable Worksheets &amp; PDF Export</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 2: LESSON 1 — SELF-PACED COVER LESSON (TOPICS 3A–3D)
+         ====================================================================== -->
+    <section id="tab-lesson1" class="tab-panel">
+      <div class="section-banner">
+        <div>
+          <h1>Lesson 1 (55 Mins): Linear Equations, Fractions &amp; Problem Solving (3A–3D)</h1>
+          <p><strong>Self-Paced Mode:</strong> Attempt each question first. Click <em>Show Hint</em> if stuck, then collapse the whiteboard to verify your solution.</p>
+        </div>
+        <div class="bulk-actions">
+          <button class="btn" onclick="bulkToggleLesson('lesson1-grid', false)">Open All Whiteboards</button>
+          <button class="btn btn-reveal" onclick="bulkToggleLesson('lesson1-grid', true)">Collapse All &amp; Reveal Answers</button>
+        </div>
+      </div>
+
+      <!-- Worked Examples Reference Box for Self-Paced Students -->
+      <div class="reference-drawer">
+        <div class="reference-header" onclick="toggleDrawer('l1-ref-body', 'l1-ref-btn')">
+          <div>
+            <strong style="color: var(--green-700); font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.04em;">Self-Paced Reference Guide</strong>
+            <h3 style="font-size: 1.15rem; color: var(--navy-900);">Worked Examples for Topics 3A, 3B &amp; 3C/3D (Read First — 10 Mins)</h3>
+          </div>
+          <button class="btn" id="l1-ref-btn" type="button">Hide Examples</button>
+        </div>
+        <div class="reference-body" id="l1-ref-body">
+          <div class="worked-card">
+            <h4>3A: Linear Equations with Brackets</h4>
+            <div class="step-line"><strong>Solve:</strong> 3(2x &minus; 4) = 5x + 3</div>
+            <div class="step-line">1. Expand brackets: 6x &minus; 12 = 5x + 3</div>
+            <div class="step-line">2. Subtract 5x from both sides: x &minus; 12 = 3</div>
+            <div class="step-line">3. Add 12 to both sides: <strong>x = 15</strong></div>
+          </div>
+          <div class="worked-card">
+            <h4>3B: Equations with Fractions (Clear Denominators!)</h4>
+            <div class="step-line"><strong>Solve:</strong> <span class="frac"><span class="num">x + 2</span><span class="den">3</span></span> &minus; <span class="frac"><span class="num">x &minus; 1</span><span class="den">4</span></span> = 2</div>
+            <div class="step-line">1. Multiply every term by LCM(3, 4) = <strong>12</strong>:</div>
+            <div class="step-line">2. 4(x + 2) &minus; 3(x &minus; 1) = 24 <em>(use brackets!)</em></div>
+            <div class="step-line">3. 4x + 8 &minus; 3x + 3 = 24 &rarr; x + 11 = 24 &rarr; <strong>x = 13</strong></div>
+          </div>
+          <div class="worked-card">
+            <h4>3C &amp; 3D: Forming &amp; Solving Word Equations</h4>
+            <div class="step-line"><strong>Example:</strong> A rectangle has width <em>x</em> cm and length (2x + 3) cm. Its perimeter is 36 cm. Find <em>x</em>.</div>
+            <div class="step-line">1. Form equation: 2(x + 2x + 3) = 36</div>
+            <div class="step-line">2. Simplify &amp; solve: 2(3x + 3) = 36 &rarr; 6x + 6 = 36 &rarr; <strong>x = 5 cm</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="lesson1-grid" class="cards-grid-2"></div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 3: LESSON 2 — POWER EQUATIONS & INEQUALITIES (TOPICS 3E–3G + MIXED)
+         ====================================================================== -->
+    <section id="tab-lesson2" class="tab-panel">
+      <div class="section-banner">
+        <div>
+          <h1>Lesson 2 (55 Mins): Power Equations, Inequalities &amp; Mixed Review (3E–3G)</h1>
+          <p>Work on the collapsible whiteboards, watch for &plusmn; roots and negative inequality flips, then collapse to check.</p>
+        </div>
+        <div class="bulk-actions">
+          <button class="btn" onclick="bulkToggleLesson('lesson2-grid', false)">Open All Whiteboards</button>
+          <button class="btn btn-reveal" onclick="bulkToggleLesson('lesson2-grid', true)">Collapse All &amp; Reveal Answers</button>
+        </div>
+      </div>
+
+      <!-- Key Rules Reference Box for Lesson 2 -->
+      <div class="reference-drawer">
+        <div class="reference-header" onclick="toggleDrawer('l2-ref-body', 'l2-ref-btn')">
+          <div>
+            <strong style="color: var(--green-700); font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.04em;">Critical Traps &amp; Worked Rules</strong>
+            <h3 style="font-size: 1.15rem; color: var(--navy-900);">Golden Rules for Power Equations (3E) &amp; Linear Inequalities (3F–3G)</h3>
+          </div>
+          <button class="btn" id="l2-ref-btn" type="button">Hide Rules</button>
+        </div>
+        <div class="reference-body" id="l2-ref-body">
+          <div class="worked-card">
+            <h4>3E: Power Equations (&plusmn; Two Solutions for Even Powers)</h4>
+            <div class="step-line"><strong>Rule:</strong> If x<sup>2</sup> = k (k &gt; 0), then <strong>x = &plusmn;&radic;k</strong> (two roots!).</div>
+            <div class="step-line"><strong>Example:</strong> 2(x &minus; 3)<sup>2</sup> = 50 &rarr; (x &minus; 3)<sup>2</sup> = 25</div>
+            <div class="step-line">x &minus; 3 = &plusmn;5 &rarr; x = 3 + 5 = <strong>8</strong> &nbsp;or&nbsp; x = 3 &minus; 5 = <strong>&minus;2</strong>.</div>
+            <div class="step-line"><em>Note:</em> Odd powers like x<sup>3</sup> = &minus;27 have only <strong>one</strong> real root: x = &minus;3.</div>
+          </div>
+          <div class="worked-card">
+            <h4>3F: Number Line Conventions</h4>
+            <div class="step-line"><strong>Open Circle (&#9675;):</strong> Strictly less/greater (<strong>&lt;</strong> or <strong>&gt;</strong>) — endpoint NOT included.</div>
+            <div class="step-line"><strong>Closed Circle (&#9679;):</strong> Less/greater or equal (<strong>&le;</strong> or <strong>&ge;</strong>) — endpoint IS included.</div>
+            <div class="step-line"><strong>Compound:</strong> &minus;2 &le; x &lt; 3 &rarr; Integers: <strong>&minus;2, &minus;1, 0, 1, 2</strong>.</div>
+          </div>
+          <div class="worked-card">
+            <h4>3G: The Negative Flip Rule in Inequalities</h4>
+            <div class="step-line"><strong>Rule:</strong> Multiplying or dividing both sides by a <strong>negative</strong> number <strong>reverses</strong> the inequality sign!</div>
+            <div class="step-line"><strong>Example:</strong> 7 &minus; 3x &ge; 19 &rarr; &minus;3x &ge; 12 &rarr; divide by &minus;3 &rarr; <strong>x &le; &minus;4</strong>.</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="lesson2-grid" class="cards-grid-2"></div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 4: PRINTABLE WORKSHEETS & MARKSCHEMES (A4 PORTRAIT)
+         ====================================================================== -->
+    <section id="tab-worksheets" class="tab-panel">
+      <div class="section-banner no-print">
+        <div>
+          <h1>Printable Student Worksheets &amp; Teacher Markschemes (A4 Portrait)</h1>
+          <p>Select a pack below, then click <strong>Print / Save as PDF (A4 Portrait)</strong>.</p>
+        </div>
+        <div class="bulk-actions">
+          <select id="printFilterSelect" class="btn" onchange="filterPrintableSheets()">
+            <option value="all">All Packs (Both Worksheets + Both Markschemes)</option>
+            <option value="l1-only">Lesson 1 Pack (Worksheet + Markscheme)</option>
+            <option value="l2-only">Lesson 2 Pack (Worksheet + Markscheme)</option>
+            <option value="students-only">Student Worksheets Only</option>
+            <option value="keys-only">Markschemes Only</option>
+          </select>
+          <button class="btn btn-primary" onclick="window.print()">&#128424; Print / Save as PDF (A4 Portrait)</button>
+        </div>
+      </div>
+
+      <div id="printableSheetsMount"></div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       GLOBAL SCRATCHPAD MODAL (FULL-SCREEN CLASSROOM WHITEBOARD)
+       ======================================================================== -->
+  <div class="modal-backdrop no-print" id="scratchpadModal" aria-hidden="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <strong>Classroom Scratchpad Whiteboard</strong>
+          <span style="font-size: 0.9rem; color: #cbd5e1; margin-left: 0.75rem;">Live ad-hoc working board</span>
+        </div>
+        <button class="btn" id="closeScratchpadBtn" style="padding: 0.42rem 0.85rem;">&times; Close Board</button>
+      </div>
+      <div id="scratchpadMount"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION LOGIC & INTERACTIVE CANVAS ENGINE
+       ======================================================================== -->
+  <script>
+    /* ------------------------------------------------------------------------
+       HELPER: GENERATE CLEAN INLINE SVG NUMBER LINES FOR INEQUALITIES (3F/3G)
+       ------------------------------------------------------------------------ */
+    function renderNumberLineSVG(minVal, maxVal, intervals) {
+      const width = 420;
+      const height = 56;
+      const pad = 28;
+      const span = maxVal - minVal;
+      const toX = (v) => pad + ((v - minVal) / span) * (width - 2 * pad);
+
+      let ticks = "";
+      for (let v = minVal; v <= maxVal; v++) {
+        const x = toX(v);
+        ticks += `<line x1="${x}" y1="26" x2="${x}" y2="36" stroke="#475569" stroke-width="1.5"/>`;
+        ticks += `<text x="${x}" y="50" text-anchor="middle" font-size="11" font-family="sans-serif" fill="#1e293b" font-weight="600">${v}</text>`;
+      }
+
+      let overlays = "";
+      intervals.forEach((seg) => {
+        const x1 = seg.leftArrow ? 10 : toX(seg.from);
+        const x2 = seg.rightArrow ? width - 10 : toX(seg.to);
+        overlays += `<line x1="${x1}" y1="16" x2="${x2}" y2="16" stroke="#2563eb" stroke-width="3.5"/>`;
+        if (seg.leftArrow) {
+          overlays += `<polygon points="6,16 14,11 14,21" fill="#2563eb"/>`;
+        } else {
+          overlays += `<circle cx="${x1}" cy="16" r="5" fill="${seg.fromClosed ? "#2563eb" : "#ffffff"}" stroke="#2563eb" stroke-width="2.5"/>`;
+        }
+        if (seg.rightArrow) {
+          overlays += `<polygon points="${width - 6},16 ${width - 14},11 ${width - 14},21" fill="#2563eb"/>`;
+        } else {
+          overlays += `<circle cx="${x2}" cy="16" r="5" fill="${seg.toClosed ? "#2563eb" : "#ffffff"}" stroke="#2563eb" stroke-width="2.5"/>`;
+        }
+      });
+
+      return `
+        <svg viewBox="0 0 ${width} ${height}" style="width:100%; max-width:420px; height:auto; display:block; margin:6px 0;" role="img" aria-label="Number line">
+          <line x1="10" y1="31" x2="${width - 10}" y2="31" stroke="#64748b" stroke-width="1.8"/>
+          <polygon points="6,31 13,27 13,35" fill="#64748b"/>
+          <polygon points="${width - 6},31 ${width - 13},27 ${width - 13},35" fill="#64748b"/>
+          ${ticks}
+          ${overlays}
+        </svg>
+      `;
+    }
+
+    /* ------------------------------------------------------------------------
+       1. LESSON 1 DATA (Topics 3A–3D: Self-Paced Cover Lesson)
+       ------------------------------------------------------------------------ */
+    const LESSON_1_DATA = [
+      {
+        id: "l1-q1",
+        badge: "Question 1",
+        tag: "3A • Linear Equations",
+        marks: "[2]",
+        prompt: `Solve for <em>x</em>: &nbsp;<span class="math-expr-lg">5x &minus; 7 = 2x + 11</span>`,
+        hint: "Subtract 2x from both sides so all x-terms are on the left, then add 7 to both sides.",
+        working: "5x &minus; 2x = 11 + 7 &rarr; 3x = 18",
+        answer: "x = 6",
+        note: "Always substitute x = 6 back to check: 5(6) &minus; 7 = 23 and 2(6) + 11 = 23."
+      },
+      {
+        id: "l1-q2",
+        badge: "Question 2",
+        tag: "3A • Brackets & Negatives",
+        marks: "[3]",
+        prompt: `Solve for <em>x</em>: &nbsp;<span class="math-expr-lg">4(2x &minus; 3) &minus; 2(x &minus; 5) = 16</span>`,
+        hint: "Expand both brackets carefully first. Remember: &minus;2 &times; (&minus;5) = +10.",
+        working: "8x &minus; 12 &minus; 2x + 10 = 16 &rarr; 6x &minus; 2 = 16 &rarr; 6x = 18",
+        answer: "x = 3",
+        note: "Classic trap: forgetting to change the sign when multiplying &minus;2 by &minus;5."
+      },
+      {
+        id: "l1-q3",
+        badge: "Question 3",
+        tag: "3A • Unknown on Both Sides",
+        marks: "[3]",
+        prompt: `Solve for <em>y</em>: &nbsp;<span class="math-expr-lg">7 &minus; 3(y + 1) = 2(2y &minus; 5)</span>`,
+        hint: "Expand &minus;3(y + 1) as &minus;3y &minus; 3 on the left, and 2(2y &minus; 5) as 4y &minus; 10 on the right.",
+        working: "7 &minus; 3y &minus; 3 = 4y &minus; 10 &rarr; 4 &minus; 3y = 4y &minus; 10 &rarr; 14 = 7y",
+        answer: "y = 2",
+        note: ""
+      },
+      {
+        id: "l1-q4",
+        badge: "Question 4",
+        tag: "3B • Single Fraction",
+        marks: "[2]",
+        prompt: `Solve for <em>x</em>: &nbsp;<span class="math-expr-lg"><span class="frac"><span class="num">3x &minus; 5</span><span class="den">4</span></span> = 7</span>`,
+        hint: "Multiply both sides by 4 first to clear the denominator.",
+        working: "3x &minus; 5 = 28 &rarr; 3x = 33",
+        answer: "x = 11",
+        note: ""
+      },
+      {
+        id: "l1-q5",
+        badge: "Question 5",
+        tag: "3B • Clearing Two Fractions",
+        marks: "[3]",
+        prompt: `Solve for <em>x</em>: &nbsp;<span class="math-expr-lg"><span class="frac"><span class="num">2x + 1</span><span class="den">3</span></span> = <span class="frac"><span class="num">x &minus; 4</span><span class="den">2</span></span></span>`,
+        hint: "Multiply both sides by LCM(3, 2) = 6 (or cross-multiply): 2(2x + 1) = 3(x &minus; 4).",
+        working: "2(2x + 1) = 3(x &minus; 4) &rarr; 4x + 2 = 3x &minus; 12",
+        answer: "x = &minus;14",
+        note: ""
+      },
+      {
+        id: "l1-q6",
+        badge: "Question 6",
+        tag: "3B • Subtracting Fractions",
+        marks: "[4]",
+        prompt: `Solve for <em>x</em>: &nbsp;<span class="math-expr-lg"><span class="frac"><span class="num">x + 3</span><span class="den">2</span></span> &minus; <span class="frac"><span class="num">2x &minus; 1</span><span class="den">5</span></span> = 3</span>`,
+        hint: "Multiply every term by LCM(2, 5) = 10: 5(x + 3) &minus; 2(2x &minus; 1) = 30. Keep brackets around (2x &minus; 1)!",
+        working: "5(x + 3) &minus; 2(2x &minus; 1) = 30 &rarr; 5x + 15 &minus; 4x + 2 = 30 &rarr; x + 17 = 30",
+        answer: "x = 13",
+        note: "High-frequency assessment trap: &minus;2(&minus;1) becomes +2."
+      },
+      {
+        id: "l1-q7",
+        badge: "Question 7",
+        tag: "3B • Variable in Denominator",
+        marks: "[3]",
+        prompt: `Solve for <em>x</em>: &nbsp;<span class="math-expr-lg"><span class="frac"><span class="num">12</span><span class="den">x &minus; 1</span></span> + 2 = 5</span>`,
+        hint: "Subtract 2 from both sides first to get 12 / (x &minus; 1) = 3, then multiply both sides by (x &minus; 1).",
+        working: "<span class='frac'><span class='num'>12</span><span class='den'>x &minus; 1</span></span> = 3 &rarr; 12 = 3(x &minus; 1) &rarr; 12 = 3x &minus; 3 &rarr; 3x = 15",
+        answer: "x = 5",
+        note: ""
+      },
+      {
+        id: "l1-q8",
+        badge: "Question 8",
+        tag: "3C • Forming Equations (Number)",
+        marks: "[3]",
+        prompt: `Three consecutive even integers have a sum of <strong>78</strong>. Form an equation and find the largest of the three integers.`,
+        hint: "Let the three consecutive even integers be n, (n + 2), and (n + 4). Set their sum equal to 78.",
+        working: "n + (n + 2) + (n + 4) = 78 &rarr; 3n + 6 = 78 &rarr; 3n = 72 &rarr; n = 24. Largest = 24 + 4",
+        answer: "28 &nbsp;(the integers are 24, 26, 28)",
+        note: "Always re-read the question to check whether it asks for the smallest or largest number!"
+      },
+      {
+        id: "l1-q9",
+        badge: "Question 9",
+        tag: "3C & 3D • Geometry Perimeter",
+        marks: "[3]",
+        prompt: `An isosceles triangle has two equal sides of length <strong>(3x &minus; 2) cm</strong> and a base of length <strong>(x + 5) cm</strong>. If its perimeter is <strong>43 cm</strong>, find the length of the base.`,
+        hint: "Add all three sides: (3x &minus; 2) + (3x &minus; 2) + (x + 5) = 43. Solve for x, then substitute into (x + 5).",
+        working: "2(3x &minus; 2) + (x + 5) = 43 &rarr; 7x + 1 = 43 &rarr; 7x = 42 &rarr; x = 6. Base = 6 + 5",
+        answer: "11 cm",
+        note: ""
+      },
+      {
+        id: "l1-q10",
+        badge: "Question 10",
+        tag: "3D • Problem Solving (Angles)",
+        marks: "[4]",
+        prompt: `The interior angles of a quadrilateral are <strong>x&deg;</strong>, <strong>(2x + 10)&deg;</strong>, <strong>(3x &minus; 25)&deg;</strong>, and <strong>(x + 25)&deg;</strong>. Form an equation and find the size of the smallest angle.`,
+        hint: "The sum of interior angles in any quadrilateral is 360&deg;.",
+        working: "x + (2x + 10) + (3x &minus; 25) + (x + 25) = 360 &rarr; 7x + 10 = 360 &rarr; 7x = 350 &rarr; x = 50&deg;. Angles: 50&deg;, 110&deg;, 125&deg;, 75&deg;.",
+        answer: "50&deg;",
+        note: ""
+      },
+      {
+        id: "l1-q11",
+        badge: "Question 11",
+        tag: "3D • Age Problem",
+        marks: "[4]",
+        prompt: `Maya is currently <strong>4 times</strong> as old as her brother Leo. In <strong>6 years' time</strong>, Maya will be <strong>twice</strong> as old as Leo. How old is Leo now?`,
+        hint: "Let Leo's current age be x, so Maya is 4x. In 6 years, Leo is (x + 6) and Maya is (4x + 6). Set 4x + 6 = 2(x + 6).",
+        working: "4x + 6 = 2(x + 6) &rarr; 4x + 6 = 2x + 12 &rarr; 2x = 6 &rarr; x = 3",
+        answer: "Leo is 3 years old (Maya is 12)",
+        note: ""
+      },
+      {
+        id: "l1-q12",
+        badge: "Question 12",
+        tag: "3D • MYP Synthesis (Tickets)",
+        marks: "[4]",
+        prompt: `Adult cinema tickets cost <strong>$14</strong> and child tickets cost <strong>$9</strong>. A group buys <strong>15 tickets</strong> in total and pays <strong>$175</strong>. Form and solve an equation to find how many adult tickets were bought.`,
+        hint: "Let x = number of adult tickets. Then child tickets = (15 &minus; x). Total cost: 14x + 9(15 &minus; x) = 175.",
+        working: "14x + 9(15 &minus; x) = 175 &rarr; 14x + 135 &minus; 9x = 175 &rarr; 5x = 40 &rarr; x = 8",
+        answer: "8 adult tickets (and 7 child tickets)",
+        note: ""
+      }
+    ];
+
+    /* ------------------------------------------------------------------------
+       2. LESSON 2 DATA (Topics 3E–3G + Mixed Review)
+       ------------------------------------------------------------------------ */
+    const LESSON_2_DATA = [
+      {
+        id: "l2-q1",
+        badge: "Question 1",
+        tag: "3E • Basic Power Equations",
+        marks: "[2]",
+        prompt: `Solve for <em>x</em>: &nbsp;<span class="math-expr-lg">3x<sup>2</sup> &minus; 5 = 70</span>`,
+        hint: "Add 5 to both sides, divide by 3, and remember both the positive and negative square roots!",
+        working: "3x<sup>2</sup> = 75 &rarr; x<sup>2</sup> = 25 &rarr; x = &plusmn;&radic;25",
+        answer: "x = 5 &nbsp;or&nbsp; x = &minus;5",
+        note: "Trap: Writing only x = 5 loses 1 accuracy mark."
+      },
+      {
+        id: "l2-q2",
+        badge: "Question 2",
+        tag: "3E • Bracket Power Equations",
+        marks: "[3]",
+        prompt: `Solve for <em>x</em>: &nbsp;<span class="math-expr-lg">(2x &minus; 1)<sup>2</sup> = 49</span>`,
+        hint: "Take the square root of both sides first: 2x &minus; 1 = +7 OR 2x &minus; 1 = &minus;7.",
+        working: "2x &minus; 1 = &plusmn;7 &rarr; Case 1: 2x = 8 &rArr; x = 4; &nbsp;Case 2: 2x = &minus;6 &rArr; x = &minus;3",
+        answer: "x = 4 &nbsp;or&nbsp; x = &minus;3",
+        note: ""
+      },
+      {
+        id: "l2-q3",
+        badge: "Question 3",
+        tag: "3E • Cubic & Higher Powers",
+        marks: "[3]",
+        prompt: `Solve for <em>x</em>: &nbsp;<span class="math-expr-lg">2(x + 1)<sup>3</sup> + 10 = &minus;44</span>`,
+        hint: "Isolate (x + 1)<sup>3</sup> first, then take the cube root (odd roots keep their negative sign).",
+        working: "2(x + 1)<sup>3</sup> = &minus;54 &rarr; (x + 1)<sup>3</sup> = &minus;27 &rarr; x + 1 = &minus;3",
+        answer: "x = &minus;4",
+        note: ""
+      },
+      {
+        id: "l2-q4",
+        badge: "Question 4",
+        tag: "3E • Geometric Power Equation",
+        marks: "[3]",
+        prompt: `A circle has an area of <strong>154 cm<sup>2</sup></strong>. Using <span class="math-expr">&pi; &approx; <span class="frac"><span class="num">22</span><span class="den">7</span></span></span>, form and solve a power equation to find its radius <em>r</em>.`,
+        hint: "Area = &pi;r<sup>2</sup>. Substitute A = 154 and &pi; = 22/7, then solve for positive r (since radius > 0).",
+        working: "<span class='frac'><span class='num'>22</span><span class='den'>7</span></span>r<sup>2</sup> = 154 &rarr; r<sup>2</sup> = 154 &times; <span class='frac'><span class='num'>7</span><span class='den'>22</span></span> = 49 &rarr; r = 7 (reject r = &minus;7 as r &gt; 0)",
+        answer: "r = 7 cm",
+        note: "In geometry word problems, state why you reject the negative root (length > 0)."
+      },
+      {
+        id: "l2-q5",
+        badge: "Question 5",
+        tag: "3F • Interpreting Number Lines",
+        marks: "[2]",
+        prompt: `Write down the inequality in <em>x</em> shown on the number line below, and list all integers that satisfy it:
+          ${renderNumberLineSVG(-4, 5, [{ from: -3, to: 2, fromClosed: true, toClosed: false }])}`,
+        hint: "Closed circle at &minus;3 means &le; (included); open circle at 2 means &lt; (excluded).",
+        working: "Inequality: &minus;3 &le; x &lt; 2. Integers from &minus;3 up to 1 (2 is excluded).",
+        answer: "&minus;3 &le; x &lt; 2 &nbsp;|&nbsp; Integers: &minus;3, &minus;2, &minus;1, 0, 1",
+        note: ""
+      },
+      {
+        id: "l2-q6",
+        badge: "Question 6",
+        tag: "3G • Solving Linear Inequalities",
+        marks: "[2]",
+        prompt: `Solve the inequality: &nbsp;<span class="math-expr-lg">4x &minus; 9 &gt; 2x + 5</span>`,
+        hint: "Collect x-terms on the left and constants on the right just like a normal equation.",
+        working: "4x &minus; 2x &gt; 5 + 9 &rarr; 2x &gt; 14",
+        answer: "x &gt; 7",
+        note: ""
+      },
+      {
+        id: "l2-q7",
+        badge: "Question 7",
+        tag: "3G • Negative Coefficient Flip",
+        marks: "[3]",
+        prompt: `Solve the inequality: &nbsp;<span class="math-expr-lg">11 &minus; 4x &le; 31</span>`,
+        hint: "Subtract 11 to get &minus;4x &le; 20. When dividing by &minus;4, FLIP &le; to &ge;!",
+        working: "&minus;4x &le; 20 &rarr; divide both sides by &minus;4 and reverse sign &rarr; x &ge; &minus;5",
+        answer: "x &ge; &minus;5",
+        note: "Quick check: test x = 0 (which is &ge; &minus;5): 11 &minus; 4(0) = 11 &le; 31 (True!)."
+      },
+      {
+        id: "l2-q8",
+        badge: "Question 8",
+        tag: "3G • Inequality with Brackets",
+        marks: "[3]",
+        prompt: `Solve the inequality and state the <strong>smallest integer</strong> value of <em>x</em>: &nbsp;<span class="math-expr-lg">3(x + 2) &lt; 5x &minus; 4</span>`,
+        hint: "Expand 3x + 6 &lt; 5x &minus; 4. Either move x to the right (10 &lt; 2x) or flip when dividing by &minus;2.",
+        working: "3x + 6 &lt; 5x &minus; 4 &rarr; 10 &lt; 2x &rarr; x &gt; 5",
+        answer: "x &gt; 5 &nbsp;(Smallest integer: x = 6)",
+        note: "Moving x to the side with the larger coefficient avoids dividing by a negative!"
+      },
+      {
+        id: "l2-q9",
+        badge: "Question 9",
+        tag: "3G • Double (Compound) Inequality",
+        marks: "[3]",
+        prompt: `Solve the compound inequality and list all integer solutions: &nbsp;<span class="math-expr-lg">&minus;5 &lt; 2x + 1 &le; 9</span>`,
+        hint: "Apply the same operation to all three parts: subtract 1 from all three parts, then divide all three parts by 2.",
+        working: "&minus;5 &minus; 1 &lt; 2x &le; 9 &minus; 1 &rarr; &minus;6 &lt; 2x &le; 8 &rarr; &minus;3 &lt; x &le; 4",
+        answer: "&minus;3 &lt; x &le; 4 &nbsp;|&nbsp; Integers: &minus;2, &minus;1, 0, 1, 2, 3, 4",
+        note: ""
+      },
+      {
+        id: "l2-q10",
+        badge: "Question 10",
+        tag: "3G • Fractional Inequality",
+        marks: "[3]",
+        prompt: `Solve the inequality: &nbsp;<span class="math-expr-lg"><span class="frac"><span class="num">2x &minus; 3</span><span class="den">4</span></span> &ge; <span class="frac"><span class="num">x + 1</span><span class="den">3</span></span></span>`,
+        hint: "Multiply both sides by LCM(4, 3) = +12 (positive, so the inequality direction stays the same).",
+        working: "3(2x &minus; 3) &ge; 4(x + 1) &rarr; 6x &minus; 9 &ge; 4x + 4 &rarr; 2x &ge; 13",
+        answer: "x &ge; 6.5 &nbsp;(or <span class='frac'><span class='num'>13</span><span class='den'>2</span></span>)",
+        note: ""
+      },
+      {
+        id: "l2-q11",
+        badge: "Question 11",
+        tag: "Review Set 3A • Modelling Inequality",
+        marks: "[4]",
+        prompt: `A delivery van can carry a maximum load of <strong>850 kg</strong>. The driver weighs <strong>80 kg</strong> and loads identical boxes weighing <strong>35 kg</strong> each. Form and solve an inequality to find the maximum number of boxes the van can carry.`,
+        hint: "Total weight = 80 + 35n &le; 850. Solve for n and round DOWN to the nearest whole box.",
+        working: "80 + 35n &le; 850 &rarr; 35n &le; 770 &rarr; n &le; 22",
+        answer: "Maximum 22 boxes",
+        note: ""
+      },
+      {
+        id: "l2-q12",
+        badge: "Question 12",
+        tag: "Review Set 3B • Mixed MYP Challenge",
+        marks: "[4]",
+        prompt: `A square of side <strong>(x + 2) cm</strong> has an area of <strong>81 cm<sup>2</sup></strong>. Meanwhile, a rectangle of width <strong>x cm</strong> and length <strong>(x + 5) cm</strong> must have a perimeter <strong>less than 50 cm</strong>. Find the exact value of <em>x</em> and verify whether the rectangle satisfies the perimeter condition.`,
+        hint: "First solve (x + 2)<sup>2</sup> = 81 with x > 0. Then substitute x into 2(x + x + 5) < 50.",
+        working: "(x + 2)<sup>2</sup> = 81 &rarr; x + 2 = 9 (since x &gt; 0) &rarr; x = 7 cm.<br>Rectangle perimeter = 2(7 + 12) = 38 cm &lt; 50 cm (Condition satisfied!).",
+        answer: "x = 7 cm &nbsp;(Perimeter = 38 cm &lt; 50 cm, Yes)",
+        note: ""
+      }
+    ];
+
+    /* ------------------------------------------------------------------------
+       3. WHITEBOARD CANVAS CONTROLLER (Black, Blue, Green, Red + Eraser)
+       ------------------------------------------------------------------------ */
+    const whiteboardRegistry = new Map();
+
+    function createWhiteboardElement(boardId, isModal = false) {
+      const wrapper = document.createElement("div");
+      wrapper.className = "wb-wrapper";
+      wrapper.dataset.boardId = boardId;
+
+      wrapper.innerHTML = `
+        <div class="wb-toolbar">
+          <div class="pen-controls" aria-label="Pen colors">
+            <button type="button" class="color-btn color-black active" data-color="#1e293b" title="Black Pen"></button>
+            <button type="button" class="color-btn color-blue" data-color="#2563eb" title="Blue Pen"></button>
+            <button type="button" class="color-btn color-green" data-color="#16a34a" title="Green Pen"></button>
+            <button type="button" class="color-btn color-red" data-color="#dc2626" title="Red Pen"></button>
+            <span style="width:1px; height:18px; background:#cbd5e1; margin:0 3px;"></span>
+            <button type="button" class="size-btn active" data-size="2.5" title="Fine tip">Fine</button>
+            <button type="button" class="size-btn" data-size="5" title="Medium marker">Med</button>
+          </div>
+          <div class="wb-tools-right">
+            <button type="button" class="tool-btn eraser-btn" title="Toggle Eraser">Eraser</button>
+            <button type="button" class="tool-btn clear-btn" title="Clear Whiteboard">Clear</button>
+          </div>
+        </div>
+        <div class="canvas-stage ${isModal ? "modal-canvas-stage" : ""}">
+          <canvas></canvas>
+          <span class="canvas-watermark">Interactive Whiteboard</span>
+        </div>
+      `;
+
+      const stage = wrapper.querySelector(".canvas-stage");
+      const canvas = wrapper.querySelector("canvas");
+      const ctx = canvas.getContext("2d");
+
+      const state = {
+        canvas,
+        ctx,
+        stage,
+        color: "#1e293b",
+        size: 2.5,
+        isEraser: false,
+        drawing: false,
+        lastX: 0,
+        lastY: 0,
+        initialized: false
+      };
+
+      function resizeCanvas(preserveDrawing = true) {
+        const rect = stage.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+
+        const dpr = window.devicePixelRatio || 1;
+        let snapshot = null;
+
+        if (preserveDrawing && state.initialized && canvas.width > 0 && canvas.height > 0) {
+          snapshot = document.createElement("canvas");
+          snapshot.width = canvas.width;
+          snapshot.height = canvas.height;
+          snapshot.getContext("2d").drawImage(canvas, 0, 0);
+        }
+
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+        if (snapshot) {
+          ctx.drawImage(snapshot, 0, 0, rect.width, rect.height);
+        }
+        state.initialized = true;
+      }
+
+      function getCoords(e) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: e.clientX - rect.left,
+          y: e.clientY - rect.top
+        };
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (!state.initialized) resizeCanvas(false);
+        canvas.setPointerCapture(e.pointerId);
+        state.drawing = true;
+        const pos = getCoords(e);
+        state.lastX = pos.x;
+        state.lastY = pos.y;
+
+        ctx.beginPath();
+        ctx.arc(pos.x, pos.y, (state.isEraser ? 14 : state.size) / 2, 0, Math.PI * 2);
+        if (state.isEraser) {
+          ctx.globalCompositeOperation = "destination-out";
+          ctx.fill();
+        } else {
+          ctx.globalCompositeOperation = "source-over";
+          ctx.fillStyle = state.color;
+          ctx.fill();
+        }
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (!state.drawing) return;
+        const pos = getCoords(e);
+        ctx.beginPath();
+        ctx.moveTo(state.lastX, state.lastY);
+        ctx.lineTo(pos.x, pos.y);
+
+        if (state.isEraser) {
+          ctx.globalCompositeOperation = "destination-out";
+          ctx.lineWidth = 18;
+        } else {
+          ctx.globalCompositeOperation = "source-over";
+          ctx.strokeStyle = state.color;
+          ctx.lineWidth = state.size;
+        }
+        ctx.stroke();
+        state.lastX = pos.x;
+        state.lastY = pos.y;
+      });
+
+      const stopDrawing = (e) => {
+        if (state.drawing) {
+          state.drawing = false;
+          try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+        }
+      };
+
+      canvas.addEventListener("pointerup", stopDrawing);
+      canvas.addEventListener("pointercancel", stopDrawing);
+
+      wrapper.querySelectorAll(".color-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.isEraser = false;
+          state.color = btn.dataset.color;
+          wrapper.querySelector(".eraser-btn").classList.remove("eraser-active");
+          wrapper.querySelectorAll(".color-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+        });
+      });
+
+      wrapper.querySelectorAll(".size-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.size = parseFloat(btn.dataset.size);
+          wrapper.querySelectorAll(".size-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+        });
+      });
+
+      const eraserBtn = wrapper.querySelector(".eraser-btn");
+      eraserBtn.addEventListener("click", () => {
+        state.isEraser = !state.isEraser;
+        eraserBtn.classList.toggle("eraser-active", state.isEraser);
+      });
+
+      wrapper.querySelector(".clear-btn").addEventListener("click", () => {
+        const rect = stage.getBoundingClientRect();
+        ctx.globalCompositeOperation = "source-over";
+        ctx.clearRect(0, 0, rect.width, rect.height);
+      });
+
+      state.resizeCanvas = resizeCanvas;
+      whiteboardRegistry.set(boardId, state);
+      return wrapper;
+    }
+
+    /* ------------------------------------------------------------------------
+       4. RENDER PROBLEM CARDS (WITH STEP-BY-STEP HINT & COLLAPSIBLE BOARD)
+       ------------------------------------------------------------------------ */
+    function renderCards(containerId, items) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+
+      items.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "problem-card";
+        card.id = `card-${item.id}`;
+
+        const top = document.createElement("div");
+        top.className = "card-top";
+        top.innerHTML = `
+          <div class="card-meta">
+            <span class="q-badge">${item.badge}</span>
+            <div style="display:flex; align-items:center; gap:0.45rem;">
+              <span class="topic-tag">${item.tag}</span>
+              <span style="font-size:0.84rem; font-weight:700; color:var(--slate-500);">${item.marks}</span>
+            </div>
+          </div>
+          <div style="font-size: 1.08rem; font-weight: 600; color: var(--navy-900);">${item.prompt}</div>
+          <div class="hint-box"><strong>Step-by-Step Hint:</strong> ${item.hint}</div>
+        `;
+
+        const wbElement = createWhiteboardElement(item.id, false);
+
+        const actionBar = document.createElement("div");
+        actionBar.className = "card-action-bar";
+        actionBar.innerHTML = `
+          <button type="button" class="btn btn-hint toggle-hint-btn">&#128161; Show Hint</button>
+          <button type="button" class="btn btn-reveal toggle-reveal-btn">Collapse Whiteboard &amp; Reveal Answer</button>
+        `;
+
+        const answerBox = document.createElement("div");
+        answerBox.className = "answer-reveal-box";
+        answerBox.innerHTML = `
+          <div class="answer-label">Worked Solution &amp; Markscheme</div>
+          <div class="answer-working">${item.working}</div>
+          <div class="answer-final">${item.answer}</div>
+          ${item.note ? `<div class="teacher-note">${item.note}</div>` : ""}
+        `;
+
+        const hintBox = top.querySelector(".hint-box");
+        const hintBtn = actionBar.querySelector(".toggle-hint-btn");
+        hintBtn.addEventListener("click", () => {
+          const isVis = hintBox.classList.toggle("visible");
+          hintBtn.innerHTML = isVis ? "&#128161; Hide Hint" : "&#128161; Show Hint";
+        });
+
+        const toggleBtn = actionBar.querySelector(".toggle-reveal-btn");
+
+        function setRevealed(reveal) {
+          if (reveal) {
+            wbElement.classList.add("collapsed");
+            answerBox.classList.add("visible");
+            card.classList.add("revealed");
+            toggleBtn.className = "btn btn-reopen toggle-reveal-btn";
+            toggleBtn.innerHTML = "Reopen Whiteboard";
+          } else {
+            wbElement.classList.remove("collapsed");
+            answerBox.classList.remove("visible");
+            card.classList.remove("revealed");
+            toggleBtn.className = "btn btn-reveal toggle-reveal-btn";
+            toggleBtn.innerHTML = "Collapse Whiteboard &amp; Reveal Answer";
+            const wbState = whiteboardRegistry.get(item.id);
+            if (wbState) requestAnimationFrame(() => wbState.resizeCanvas(true));
+          }
+        }
+
+        toggleBtn.addEventListener("click", () => {
+          const isCurrentlyRevealed = answerBox.classList.contains("visible");
+          setRevealed(!isCurrentlyRevealed);
+        });
+
+        card._setRevealed = setRevealed;
+
+        card.appendChild(top);
+        card.appendChild(wbElement);
+        card.appendChild(actionBar);
+        card.appendChild(answerBox);
+        container.appendChild(card);
+      });
+    }
+
+    function bulkToggleLesson(gridId, revealAll) {
+      const grid = document.getElementById(gridId);
+      if (!grid) return;
+      grid.querySelectorAll(".problem-card").forEach((card) => {
+        if (typeof card._setRevealed === "function") {
+          card._setRevealed(revealAll);
+        }
+      });
+    }
+
+    /* ------------------------------------------------------------------------
+       5. RENDER PRINTABLE STUDENT WORKSHEETS & MARKSCHEMES (A4 PORTRAIT)
+       ------------------------------------------------------------------------ */
+    function buildPrintableWorksheets() {
+      const mount = document.getElementById("printableSheetsMount");
+
+      function renderQuestionPairs(items, spaceClass, startNumber = 1) {
+        let rows = "";
+        for (let i = 0; i < items.length; i += 2) {
+          const qA = items[i];
+          const qB = items[i + 1];
+          const numA = startNumber + i;
+          const numB = startNumber + i + 1;
+          rows += `
+            <tr>
+              <td>
+                <strong>${numA}.</strong> &nbsp;${qA.prompt} <span class="ws-marks">${qA.marks}</span>
+                <div class="${spaceClass}"></div>
+              </td>
+              <td>
+                ${qB ? `<strong>${numB}.</strong> &nbsp;${qB.prompt} <span class="ws-marks">${qB.marks}</span><div class="${spaceClass}"></div>` : ""}
+              </td>
+            </tr>
+          `;
+        }
+        return `<table class="ws-table">${rows}</table>`;
+      }
+
+      function renderAnswerPairs(items) {
+        let rows = "";
+        for (let i = 0; i < items.length; i += 2) {
+          const qA = items[i];
+          const qB = items[i + 1];
+          rows += `
+            <tr>
+              <td>
+                <strong>${i + 1}.</strong> <span class="ws-marks">${qA.marks}</span><br>
+                <span style="font-size:0.9rem; color:#334155;">${qA.working}</span><br>
+                <strong style="color:#15803d;">Ans: ${qA.answer}</strong>
+              </td>
+              <td>
+                ${qB ? `
+                  <strong>${i + 2}.</strong> <span class="ws-marks">${qB.marks}</span><br>
+                  <span style="font-size:0.9rem; color:#334155;">${qB.working}</span><br>
+                  <strong style="color:#15803d;">Ans: ${qB.answer}</strong>
+                ` : ""}
+              </td>
+            </tr>
+          `;
+        }
+        return `<table class="ws-table">${rows}</table>`;
+      }
+
+      mount.innerHTML = `
+        <!-- LESSON 1 STUDENT WORKSHEET — PAGE 1 OF 2 (PART A) -->
+        <div class="print-sheet-container" data-sheet-group="l1 student">
+          <div class="ws-header-box">
+            <h2>LESSON 1 WORKSHEET: EQUATIONS, FRACTIONS &amp; PROBLEM SOLVING (3A–3D)</h2>
+            <p>Grade 10 MYP Mathematics Review &bull; Aligned with Cambridge Book Chapter 3 &bull; Self-Paced Worksheet (55 Minutes)</p>
+          </div>
+          <div class="ws-meta-row">
+            <span>Name: ____________________________________</span>
+            <span>Class: ____________</span>
+            <span>Date: ________________</span>
+          </div>
+          <div class="ws-section-title">Part A: Linear Equations &amp; Equations with Fractions (Topics 3A &amp; 3B — Questions 1–7)</div>
+          ${renderQuestionPairs(LESSON_1_DATA.slice(0, 7), "ws-space-4row", 1)}
+        </div>
+
+        <!-- LESSON 1 STUDENT WORKSHEET — PAGE 2 OF 2 (PART B) -->
+        <div class="print-sheet-container" data-sheet-group="l1 student">
+          <div class="ws-page-divider">Page Break — Lesson 1 Page 2 of 2</div>
+          <div class="ws-header-box">
+            <h2>LESSON 1 WORKSHEET (PAGE 2 OF 2): FORMING &amp; SOLVING EQUATIONS</h2>
+            <p>Grade 10 MYP Mathematics Review &bull; Aligned with Cambridge Book Chapter 3 &bull; Self-Paced Worksheet (55 Minutes)</p>
+          </div>
+          <div class="ws-section-title">Part B: Forming &amp; Solving Equations from Contexts (Topics 3C &amp; 3D — Questions 8–12)</div>
+          ${renderQuestionPairs(LESSON_1_DATA.slice(7), "ws-space-3row", 8)}
+        </div>
+
+        <!-- LESSON 1 TEACHER / COVER MARKSCHEME -->
+        <div class="print-sheet-container" data-sheet-group="l1 key">
+          <div class="ws-header-box ms-header">
+            <h2>LESSON 1 MARKSCHEME: TOPICS 3A–3D (QUESTIONS 1–12)</h2>
+            <p>Grade 10 MYP Mathematics Review &bull; Aligned with Cambridge Book Chapter 3 &bull; Worked Solutions for Self-Check &amp; Cover Teacher</p>
+          </div>
+          ${renderAnswerPairs(LESSON_1_DATA)}
+        </div>
+
+        <!-- LESSON 2 STUDENT WORKSHEET — PAGE 1 OF 2 (PART A) -->
+        <div class="print-sheet-container" data-sheet-group="l2 student">
+          <div class="ws-header-box">
+            <h2>LESSON 2 WORKSHEET: POWER EQUATIONS &amp; LINEAR INEQUALITIES (3E–3G)</h2>
+            <p>Grade 10 MYP Mathematics Review &bull; Aligned with Cambridge Book Chapter 3 &bull; Review Sets 3A &amp; 3B Practice (55 Minutes)</p>
+          </div>
+          <div class="ws-meta-row">
+            <span>Name: ____________________________________</span>
+            <span>Class: ____________</span>
+            <span>Date: ________________</span>
+          </div>
+          <div class="ws-section-title">Part A: Power Equations &amp; Number Line Inequalities (Topics 3E &amp; 3F — Questions 1–5)</div>
+          ${renderQuestionPairs(LESSON_2_DATA.slice(0, 5), "ws-space-3row", 1)}
+        </div>
+
+        <!-- LESSON 2 STUDENT WORKSHEET — PAGE 2 OF 2 (PART B) -->
+        <div class="print-sheet-container" data-sheet-group="l2 student">
+          <div class="ws-page-divider">Page Break — Lesson 2 Page 2 of 2</div>
+          <div class="ws-header-box">
+            <h2>LESSON 2 WORKSHEET (PAGE 2 OF 2): SOLVING INEQUALITIES &amp; MIXED REVIEW</h2>
+            <p>Grade 10 MYP Mathematics Review &bull; Aligned with Cambridge Book Chapter 3 &bull; Review Sets 3A &amp; 3B Practice (55 Minutes)</p>
+          </div>
+          <div class="ws-section-title">Part B: Solving Inequalities &amp; Mixed Synthesis (Topic 3G &amp; Review Sets — Questions 6–12)</div>
+          ${renderQuestionPairs(LESSON_2_DATA.slice(5), "ws-space-4row", 6)}
+        </div>
+
+        <!-- LESSON 1 STUDENT WORKSHEET — PAGE 2 OF 2 (PART B) -->
+        <div class="print-sheet-container" data-sheet-group="l1 student">
+          <div class="ws-page-divider">Page Break — Lesson 1 Page 2 of 2</div>
+          <div class="ws-header-box">
+            <h2>LESSON 1 WORKSHEET (PAGE 2 OF 2): FORMING &amp; SOLVING EQUATIONS</h2>
+            <p>Grade 10 MYP Mathematics Review &bull; Aligned with Cambridge Book Chapter 3 &bull; Self-Paced Worksheet (55 Minutes)</p>
+          </div>
+          <div class="ws-section-title">Part B: Forming &amp; Solving Equations from Contexts (Topics 3C &amp; 3D — Questions 8–12)</div>
+          ${renderQuestionPairs(LESSON_1_DATA.slice(7), "ws-space-lg", 8)}
+        </div>
+
+        <!-- LESSON 1 TEACHER / COVER MARKSCHEME -->
+        <div class="print-sheet-container" data-sheet-group="l1 key">
+          <div class="ws-header-box ms-header">
+            <h2>LESSON 1 MARKSCHEME: TOPICS 3A–3D (QUESTIONS 1–12)</h2>
+            <p>Grade 10 MYP Mathematics Review &bull; Aligned with Cambridge Book Chapter 3 &bull; Worked Solutions for Self-Check &amp; Cover Teacher</p>
+          </div>
+          ${renderAnswerPairs(LESSON_1_DATA)}
+        </div>
+
+        <!-- LESSON 2 STUDENT WORKSHEET — PAGE 1 OF 2 (PART A) -->
+        <div class="print-sheet-container" data-sheet-group="l2 student">
+          <div class="ws-header-box">
+            <h2>LESSON 2 WORKSHEET: POWER EQUATIONS &amp; LINEAR INEQUALITIES (3E–3G)</h2>
+            <p>Grade 10 MYP Mathematics Review &bull; Aligned with Cambridge Book Chapter 3 &bull; Review Sets 3A &amp; 3B Practice (55 Minutes)</p>
+          </div>
+          <div class="ws-meta-row">
+            <span>Name: ____________________________________</span>
+            <span>Class: ____________</span>
+            <span>Date: ________________</span>
+          </div>
+          <div class="ws-section-title">Part A: Power Equations &amp; Number Line Inequalities (Topics 3E &amp; 3F — Questions 1–5)</div>
+          ${renderQuestionPairs(LESSON_2_DATA.slice(0, 5), "ws-space", 1)}
+        </div>
+
+        <!-- LESSON 2 STUDENT WORKSHEET — PAGE 2 OF 2 (PART B) -->
+        <div class="print-sheet-container" data-sheet-group="l2 student">
+          <div class="ws-page-divider">Page Break — Lesson 2 Page 2 of 2</div>
+          <div class="ws-header-box">
+            <h2>LESSON 2 WORKSHEET (PAGE 2 OF 2): SOLVING INEQUALITIES &amp; MIXED REVIEW</h2>
+            <p>Grade 10 MYP Mathematics Review &bull; Aligned with Cambridge Book Chapter 3 &bull; Review Sets 3A &amp; 3B Practice (55 Minutes)</p>
+          </div>
+          <div class="ws-section-title">Part B: Solving Inequalities &amp; Mixed Synthesis (Topic 3G &amp; Review Sets — Questions 6–12)</div>
+          ${renderQuestionPairs(LESSON_2_DATA.slice(5), "ws-space-lg", 6)}
+        </div>
+
+        <!-- LESSON 2 TEACHER MARKSCHEME -->
+        <div class="print-sheet-container" data-sheet-group="l2 key">
+          <div class="ws-header-box ms-header">
+            <h2>LESSON 2 MARKSCHEME: TOPICS 3E–3G &amp; MIXED REVIEW (QUESTIONS 1–12)</h2>
+            <p>Grade 10 MYP Mathematics Review &bull; Aligned with Cambridge Book Chapter 3 &bull; Complete Worked Solutions</p>
+          </div>
+          ${renderAnswerPairs(LESSON_2_DATA)}
+        </div>
+      `;
+    }
+
+    function filterPrintableSheets() {
+      const val = document.getElementById("printFilterSelect").value;
+      document.querySelectorAll(".print-sheet-container").forEach((sheet) => {
+        const grp = sheet.dataset.sheetGroup;
+        let show = true;
+        if (val === "l1-only") show = grp.includes("l1");
+        else if (val === "l2-only") show = grp.includes("l2");
+        else if (val === "students-only") show = grp.includes("student");
+        else if (val === "keys-only") show = grp.includes("key");
+        sheet.style.display = show ? "block" : "none";
+        sheet.classList.toggle("print-hidden-sheet", !show);
+      });
+    }
+
+    /* ------------------------------------------------------------------------
+       6. NAVIGATION TABS, DRAWERS, 55-MINUTE TIMER & GLOBAL SCRATCHPAD
+       ------------------------------------------------------------------------ */
+    function switchTab(tabKey) {
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabKey);
+      });
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.toggle("active", panel.id === `tab-${tabKey}`);
+      });
+
+      requestAnimationFrame(() => {
+        whiteboardRegistry.forEach((state) => {
+          if (state.stage.offsetParent !== null) {
+            state.resizeCanvas(true);
+          }
+        });
+      });
+    }
+
+    document.querySelectorAll(".nav-tab").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    function toggleDrawer(bodyId, btnId) {
+      const body = document.getElementById(bodyId);
+      const btn = document.getElementById(btnId);
+      const isHidden = body.style.display === "none";
+      body.style.display = isHidden ? "grid" : "none";
+      btn.textContent = isHidden ? (btnId.includes("l1") ? "Hide Examples" : "Hide Rules") : "Show Guide";
+    }
+
+    // 55-Minute Lesson Countdown Timer
+    let timerSeconds = 55 * 60;
+    let timerInterval = null;
+    const timerDisplay = document.getElementById("lessonTimerDisplay");
+    const timerStartPauseBtn = document.getElementById("timerStartPauseBtn");
+    const timerResetBtn = document.getElementById("timerResetBtn");
+
+    function updateTimerUI() {
+      const mins = Math.floor(timerSeconds / 60);
+      const secs = timerSeconds % 60;
+      timerDisplay.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      timerDisplay.style.color = timerSeconds <= 300 ? "#fca5a5" : "#fde68a";
+    }
+
+    timerStartPauseBtn.addEventListener("click", () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerStartPauseBtn.textContent = "Start";
+      } else {
+        timerStartPauseBtn.textContent = "Pause";
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerUI();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            timerStartPauseBtn.textContent = "Done";
+          }
+        }, 1000);
+      }
+    });
+
+    timerResetBtn.addEventListener("click", () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerSeconds = 55 * 60;
+      timerStartPauseBtn.textContent = "Start";
+      updateTimerUI();
+    });
+
+    // Global Scratchpad Modal
+    const scratchpadModal = document.getElementById("scratchpadModal");
+    const scratchpadMount = document.getElementById("scratchpadMount");
+    scratchpadMount.appendChild(createWhiteboardElement("global-scratchpad", true));
+
+    document.getElementById("openScratchpadBtn").addEventListener("click", () => {
+      scratchpadModal.classList.add("open");
+      scratchpadModal.setAttribute("aria-hidden", "false");
+      const wb = whiteboardRegistry.get("global-scratchpad");
+      if (wb) requestAnimationFrame(() => wb.resizeCanvas(true));
+    });
+
+    document.getElementById("closeScratchpadBtn").addEventListener("click", () => {
+      scratchpadModal.classList.remove("open");
+      scratchpadModal.setAttribute("aria-hidden", "true");
+    });
+
+    scratchpadModal.addEventListener("click", (e) => {
+      if (e.target === scratchpadModal) {
+        scratchpadModal.classList.remove("open");
+        scratchpadModal.setAttribute("aria-hidden", "true");
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      whiteboardRegistry.forEach((state) => {
+        if (state.stage.offsetParent !== null) {
+          state.resizeCanvas(true);
+        }
+      });
+    });
+
+    // Initial Render
+    renderCards("lesson1-grid", LESSON_1_DATA);
+    renderCards("lesson2-grid", LESSON_2_DATA);
+    buildPrintableWorksheets();
+  </script>
+</body>
+</html>
